@@ -11,5 +11,11 @@
       "database_name": "matrix-carpentry-db",
       "database_id": "bcc1041d-968a-4927-b227-f5e785f86df4"
     }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "GALLERY_BUCKET",
+      "bucket_name": "matrix-carpentry-gallery"
+    }
   ]
 }
