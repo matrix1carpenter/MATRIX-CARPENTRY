@@ -1668,40 +1668,59 @@
         }
 
         // ==================== 6. ADMIN PORTAL LOGIC ====================
-        const adminLoginBox = document.getElementById('admin-login-box');
-        const adminDashboard = document.getElementById('admin-dashboard');
-        const adminLoginForm = document.getElementById('admin-login-form');
-        const adminPassInput = document.getElementById('admin-password-input');
-        const adminLoginError = document.getElementById('admin-login-error');
-        const adminLogoutBtn = document.getElementById('admin-logout-btn');
-
-        function setAdminState(unlocked) {
-          if (adminLoginBox) adminLoginBox.classList.toggle('hidden', unlocked);
-          if (adminDashboard) adminDashboard.classList.toggle('hidden', !unlocked);
-          if (adminLogoutBtn) adminLogoutBtn.classList.toggle('hidden', !unlocked);
-          if (unlocked) {
-            renderAdminQuotes();
-            renderAdminProjects();
-          }
-        }
-
-        if (adminLoginForm) {
-          adminLoginForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const val = (adminPassInput?.value || '').trim();
-            if (val === ADMIN_PASSCODE) {
-              if (adminLoginError) adminLoginError.classList.add('hidden');
-              if (adminPassInput) adminPassInput.value = '';
-              setAdminState(true);
-            } else {
-              if (adminLoginError) adminLoginError.classList.remove('hidden');
-            }
-          });
-        }
-
-        if (adminLogoutBtn) {
-          adminLogoutBtn.addEventListener('click', () => setAdminState(false));
-        }
+                const adminLoginBox = document.getElementById('admin-login-box');
+                const adminDashboard = document.getElementById('admin-dashboard');
+                const adminLoginForm = document.getElementById('admin-login-form');
+                const adminPassInput = document.getElementById('admin-password-input');
+                const adminLoginError = document.getElementById('admin-login-error');
+                const adminLogoutBtn = document.getElementById('admin-logout-btn');
+                
+                function setAdminState(unlocked) {
+                  if (adminLoginBox) adminLoginBox.classList.toggle('hidden', unlocked);
+                  if (adminDashboard) adminDashboard.classList.toggle('hidden', !unlocked);
+                  if (adminLogoutBtn) adminLogoutBtn.classList.toggle('hidden', !unlocked);
+                  if (unlocked) {
+                    renderAdminQuotes();
+                    renderAdminProjects();
+                  }
+                }
+                
+                if (adminLoginForm) {
+                  adminLoginForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const val = (adminPassInput?.value || '').trim();
+                    if (!val) return;
+                
+                    try {
+                      const res = await fetch('/api/admin/login', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ passcode: val })
+                      });
+                      const data = await res.json().catch(() => ({}));
+                
+                      if (res.ok && data.ok) {
+                        if (adminLoginError) adminLoginError.classList.add('hidden');
+                        if (adminPassInput) adminPassInput.value = '';
+                        setAdminState(true);
+                      } else {
+                        if (adminLoginError) {
+                          adminLoginError.textContent = data.error || 'Incorrect password. Try again.';
+                          adminLoginError.classList.remove('hidden');
+                        }
+                      }
+                    } catch (_) {
+                      if (adminLoginError) {
+                        adminLoginError.textContent = 'Unable to verify password right now. Try again.';
+                        adminLoginError.classList.remove('hidden');
+                      }
+                    }
+                  });
+                }
+                
+                if (adminLogoutBtn) {
+                  adminLogoutBtn.addEventListener('click', () => setAdminState(false));
+                }
 
         const adminTabBtns = document.querySelectorAll('.admin-tab-btn');
         const adminPanelQuotes = document.getElementById('admin-panel-quotes');
