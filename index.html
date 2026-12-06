@@ -1055,8 +1055,7 @@
       </div>
     </div>
   </footer>
-
-  <!-- Interactive JavaScript -->
+<!-- Interactive JavaScript -->
   <script>
     (function () {
       try {
@@ -1097,23 +1096,35 @@
           }
         ];
 
+        let cachedProjects = null;
+
         function getProjects() {
+          if (Array.isArray(cachedProjects) && cachedProjects.length) {
+            return [...cachedProjects];
+          }
           try {
             const raw = localStorage.getItem(PROJECTS_STORAGE_KEY);
             if (!raw) {
-              localStorage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify(DEFAULT_PROJECTS));
               return [...DEFAULT_PROJECTS];
             }
             const parsed = JSON.parse(raw);
-            return Array.isArray(parsed) ? parsed : [...DEFAULT_PROJECTS];
+            if (Array.isArray(parsed) && parsed.length) {
+              return parsed;
+            }
+            return [...DEFAULT_PROJECTS];
           } catch (e) {
             return [...DEFAULT_PROJECTS];
           }
         }
 
         function saveProjects(list) {
-          localStorage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify(list));
-          renderHomeLatestProjects();
+          const safeList = Array.isArray(list) && list.length ? list : [...DEFAULT_PROJECTS];
+          cachedProjects = [...safeList];
+          try {
+            localStorage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify(safeList));
+          } catch (_) {
+            // Ignore localStorage quota issues when server sync is active
+          }
         }
 
         function getQuotes() {
@@ -1127,10 +1138,14 @@
         }
 
         function saveQuotes(list) {
-          localStorage.setItem(QUOTES_STORAGE_KEY, JSON.stringify(list));
+          try {
+            localStorage.setItem(QUOTES_STORAGE_KEY, JSON.stringify(list));
+          } catch (_) {
+            // Ignore localStorage issues
+          }
         }
 
-        // ==================== CLOUDFLARE D1 QUOTE API HELPERS ====================
+        // ==================== CLOUDFLARE D1 & R2 API HELPERS ====================
         async function fetchQuotes() {
           try {
             const res = await fetch('/api/quotes');
@@ -1162,6 +1177,44 @@
           if (!res.ok) throw new Error('Failed to delete quote');
         }
 
+        async function fetchProjects() {
+          try {
+            const res = await fetch('/api/projects');
+            if (!res.ok) throw new Error('Failed to load projects');
+            const data = await res.json();
+            const serverProjects = Array.isArray(data.projects) ? data.projects : [];
+            const resolved = serverProjects.length ? serverProjects : [...DEFAULT_PROJECTS];
+            saveProjects(resolved);
+            return resolved;
+          } catch (_) {
+            return getProjects();
+          }
+        }
+
+        async function createProjectOnServer(projectPayload) {
+          const res = await fetch('/api/projects', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(projectPayload)
+          });
+          if (!res.ok) {
+            const errData = await res.json().catch(() => ({}));
+            throw new Error(errData.error || 'Failed to publish project');
+          }
+          const data = await res.json();
+          return data.project;
+        }
+
+        async function deleteProjectOnServer(id) {
+          const res = await fetch(`/api/projects?id=${encodeURIComponent(id)}`, {
+            method: 'DELETE'
+          });
+          if (!res.ok) {
+            const errData = await res.json().catch(() => ({}));
+            throw new Error(errData.error || 'Failed to delete project');
+          }
+        }
+
         // ==================== REFRESH / HASH PERSISTENCE ====================
         function getInitialViewFromHash() {
           const hash = (window.location.hash || '').replace(/^#/, '').toLowerCase();
@@ -1183,7 +1236,7 @@
           admin: document.getElementById('view-admin')
         };
 
-        function switchView(targetView, scrollSelector) {
+        async function switchView(targetView, scrollSelector) {
           Object.keys(views).forEach((key) => {
             if (views[key]) {
               views[key].classList.toggle('hidden', key !== targetView);
@@ -1192,13 +1245,14 @@
           syncHashForView(targetView);
 
           if (targetView === 'home') {
-            renderHomeLatestProjects();
+            await renderHomeLatestProjects();
           } else if (targetView === 'gallery') {
+            await fetchProjects();
             populatePlaceFilter();
             renderGalleryGrid();
           } else if (targetView === 'admin') {
-            renderAdminQuotes();
-            renderAdminProjects();
+            await renderAdminQuotes();
+            await renderAdminProjects();
           }
 
           if (scrollSelector) {
@@ -1326,9 +1380,10 @@
           });
         }
 
-        function renderHomeLatestProjects() {
+        async function renderHomeLatestProjects() {
           if (!homeLatestGrid) return;
-          const latestThree = getProjects().slice(0, 3);
+          const projects = await fetchProjects();
+          const latestThree = projects.slice(0, 3);
           homeLatestGrid.innerHTML = latestThree.map(renderProjectCardHTML).join('');
           bindProjectCardClicks(homeLatestGrid);
         }
@@ -1759,35 +1814,41 @@
 
             if (!title || !place || !description || !files.length) return;
 
-            if (uploadStatusEl) uploadStatusEl.textContent = 'Processing photos...';
+            if (uploadStatusEl) uploadStatusEl.textContent = 'Uploading photos & publishing project...';
 
             try {
               const dataUrls = await Promise.all(files.map(fileToCompressedDataURL));
-              const projects = getProjects();
-              projects.unshift({
-                id: 'proj-' + Date.now(),
+              await createProjectOnServer({
                 title,
                 place,
                 category,
                 images: dataUrls,
                 description
               });
-              saveProjects(projects);
+
+              await fetchProjects();
               addProjectForm.reset();
               document.getElementById('adm-proj-place').value = 'Melbourne, VIC';
+
               if (uploadStatusEl) {
-                uploadStatusEl.textContent = `Published "${title}" with ${dataUrls.length} photo(s)!`;
-                setTimeout(() => { uploadStatusEl.textContent = ''; }, 3500);
+                uploadStatusEl.textContent = `Published "${title}" with ${dataUrls.length} photo(s) across all devices!`;
+                setTimeout(() => { uploadStatusEl.textContent = ''; }, 4000);
               }
-              renderAdminProjects();
+
+              await renderAdminProjects();
+              await renderHomeLatestProjects();
+              populatePlaceFilter();
+              renderGalleryGrid();
             } catch (err) {
-              if (uploadStatusEl) uploadStatusEl.textContent = 'Could not save photos (browser storage limit reached). Try smaller/fewer images.';
+              if (uploadStatusEl) {
+                uploadStatusEl.textContent = err?.message || 'Could not publish project to server. Check D1 table and R2 binding.';
+              }
             }
           });
         }
 
-        function renderAdminProjects() {
-          const projects = getProjects();
+        async function renderAdminProjects() {
+          const projects = await fetchProjects();
           const countEl = document.getElementById('admin-project-count');
           const listEl = document.getElementById('admin-projects-list');
           if (countEl) countEl.textContent = String(projects.length);
@@ -1825,10 +1886,18 @@
           });
 
           listEl.querySelectorAll('.adm-del-proj-btn').forEach((btn) => {
-            btn.addEventListener('click', () => {
+            btn.addEventListener('click', async () => {
               const id = btn.getAttribute('data-del-proj');
-              saveProjects(getProjects().filter((x) => x.id !== id));
-              renderAdminProjects();
+              try {
+                await deleteProjectOnServer(id);
+                await fetchProjects();
+              } catch (_) {
+                saveProjects(getProjects().filter((x) => x.id !== id));
+              }
+              await renderAdminProjects();
+              await renderHomeLatestProjects();
+              populatePlaceFilter();
+              renderGalleryGrid();
             });
           });
         }
@@ -1845,6 +1914,7 @@
       }
     })();
   </script>
+  
   
 
 </body>
