@@ -1,0 +1,1826 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matrix Carpentry Pty Ltd | Carpentry, Painting &amp; Renovations — Melbourne &amp; Regional Victoria</title>
+  <meta name="description" content="Matrix Carpentry Pty Ltd delivers reliable carpentry, painting, and renovations across Melbourne, Geelong, Ballarat, Bendigo, and Regional Victoria for homeowners and builders." />
+  <link rel="canonical" href="https://www.matrixcarpentry.com" />
+  <meta property="og:title" content="Matrix Carpentry Pty Ltd | Carpentry, Painting &amp; Renovations VIC" />
+  <meta property="og:description" content="Carpentry, painting, and renovations across Melbourne, Geelong, Ballarat, Bendigo, and Regional Victoria." />
+  <meta property="og:url" content="https://www.matrixcarpentry.com" />
+  <meta property="og:type" content="website" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Inter Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Brand Theme Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            timber: {
+              50: '#fdf7f0',
+              100: '#faecd9',
+              200: '#f4d5b0',
+              300: '#ecb87d',
+              400: '#e59c4f',
+              500: '#e08d3c',
+              600: '#d9822b',
+              700: '#b5661f',
+              800: '#8f4f1c',
+              900: '#73411a',
+            },
+            obsidian: {
+              850: '#18181b',
+              900: '#121214',
+              950: '#09090b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-[#F8F7F4] text-zinc-900 font-sans antialiased selection:bg-timber-500 selection:text-obsidian-950">
+
+  <!-- 1. Sticky Top Header -->
+  <header class="sticky top-0 z-40 bg-obsidian-950/95 backdrop-blur-md border-b border-white/10 shadow-lg">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-2 sm:gap-4">
+        <!-- Left: Brand Logo Image + Wordmark -->
+        <a href="#top" data-view="home" class="nav-home-trigger flex items-center gap-2.5 sm:gap-3.5 group focus:outline-none min-w-0 shrink">
+          <div class="flex items-center gap-2 sm:gap-3 px-2 sm:px-3 py-1.5 rounded-xl bg-obsidian-900 border border-white/10 group-hover:border-timber-500/50 transition-colors min-w-0">
+            <img
+              src="logo.png"
+              onerror="if(!this.dataset.t1){this.dataset.t1='1';this.src='logo.png.PNG';}else if(!this.dataset.t2){this.dataset.t2='1';this.src='logo.jpg';}else if(!this.dataset.t3){this.dataset.t3='1';this.src='logo.jpeg';}else{this.style.display='none';}"
+              alt="Matrix Carpentry Pty Ltd Logo"
+              class="h-9 w-9 sm:h-11 sm:w-11 rounded-lg object-contain bg-obsidian-950 shrink-0"
+            />
+            <div class="leading-none pr-0.5 sm:pr-1 truncate">
+              <span class="block text-sm sm:text-lg font-black tracking-wider text-white truncate">MATRIX</span>
+              <span class="block text-[8px] sm:text-[10px] font-bold tracking-[0.22em] sm:tracking-[0.28em] text-timber-500 mt-0.5 sm:mt-1 truncate">CARPENTRY PTY LTD</span>
+            </div>
+          </div>
+          <div class="hidden xl:block border-l border-white/15 pl-3.5 shrink-0">
+            <span class="block text-xs font-bold text-white tracking-tight">Carpentry, Painting &amp; Renovations</span>
+            <span class="block text-[11px] text-zinc-400 mt-0.5">Melbourne • Geelong • Ballarat • Bendigo • Regional VIC</span>
+          </div>
+        </a>
+
+        <!-- Right: Clean Organized Action Group -->
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <!-- Main Gallery Link -->
+          
+
+          <a href="mailto:info@matrixcarpentry.com" class="hidden lg:inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-white/15 bg-white/5 hover:border-timber-500 hover:text-timber-400 text-zinc-200 text-xs lg:text-sm font-semibold transition-colors whitespace-nowrap">
+            <svg class="w-4 h-4 text-timber-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            <span>info@matrixcarpentry.com</span>
+          </a>
+
+          <a href="#free-quote" data-view="home" data-scroll="#free-quote" class="nav-home-trigger inline-flex items-center justify-center px-3.5 sm:px-5 py-2.5 rounded-xl bg-timber-500 hover:bg-timber-400 text-obsidian-950 text-xs sm:text-sm font-extrabold shadow-sm transition-colors whitespace-nowrap">
+            <span class="sm:hidden">Quote</span>
+            <span class="hidden sm:inline">Request Free Quote</span>
+          </a>
+
+          <button id="mobile-menu-toggle" type="button" aria-label="Toggle Navigation Menu" aria-expanded="false" class="inline-flex items-center gap-2 px-3 sm:px-3.5 py-2.5 rounded-xl border border-white/15 bg-obsidian-900 hover:border-timber-500/60 hover:bg-white/10 text-zinc-100 text-xs sm:text-sm font-bold transition-colors focus:outline-none focus:ring-2 focus:ring-timber-500">
+            <svg id="icon-hamburger" class="w-5 h-5 text-timber-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="icon-close" class="w-5 h-5 text-timber-500 shrink-0 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+            <span class="hidden sm:inline">Menu</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Organized Slide-Down Navigation Drawer -->
+    <div id="mobile-nav-drawer" class="hidden bg-obsidian-900/98 backdrop-blur-md border-t border-white/10 shadow-2xl">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+          <nav aria-label="Site Sections" class="md:col-span-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+            <a href="#services" data-view="home" data-scroll="#services" class="mobile-nav-item nav-home-trigger flex items-center justify-between px-4 py-3 rounded-xl bg-obsidian-950/70 border border-white/10 hover:border-timber-500/50 text-sm font-bold text-zinc-100 hover:text-timber-400 transition-colors">
+              <span>Services</span>
+              
+            </a>
+            <button type="button" data-open-view="gallery" class="mobile-nav-item open-view-btn flex items-center justify-between px-4 py-3 rounded-xl bg-obsidian-950/70 border border-white/10 hover:border-timber-500/50 text-sm font-bold text-zinc-100 hover:text-timber-400 transition-colors">
+              <span>Gallery</span>
+             
+            </button>
+            <a href="#process" data-view="home" data-scroll="#process" class="mobile-nav-item nav-home-trigger flex items-center justify-between px-4 py-3 rounded-xl bg-obsidian-950/70 border border-white/10 hover:border-timber-500/50 text-sm font-bold text-zinc-100 hover:text-timber-400 transition-colors">
+              <span>4-Step Process</span>
+             
+            </a>
+            <a href="#coverage" data-view="home" data-scroll="#coverage" class="mobile-nav-item nav-home-trigger flex items-center justify-between px-4 py-3 rounded-xl bg-obsidian-950/70 border border-white/10 hover:border-timber-500/50 text-sm font-bold text-zinc-100 hover:text-timber-400 transition-colors">
+              <span>Service Areas</span>
+              
+            </a>
+          </nav>
+
+          <div class="md:col-span-4 flex flex-col sm:flex-row md:flex-col gap-2.5 pt-3 md:pt-0 border-t md:border-t-0 md:border-l border-white/10 md:pl-5">
+            <a href="mailto:info@matrixcarpentry.com" class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-white/15 bg-white/5 hover:border-timber-500 text-white hover:text-timber-400 font-bold text-xs sm:text-sm transition-colors">
+              <svg class="w-4 h-4 text-timber-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              <span>info@matrixcarpentry.com</span>
+            </a>
+            <a href="#free-quote" data-view="home" data-scroll="#free-quote" class="mobile-nav-item nav-home-trigger flex items-center justify-center px-4 py-3 rounded-xl bg-timber-500 hover:bg-timber-400 text-obsidian-950 font-extrabold text-xs sm:text-sm transition-colors">
+              Request Free Quote →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== VIEW 1: MAIN HOME PAGE ==================== -->
+  <main id="view-home" class="page-view">
+    <div id="top"></div>
+    <!-- 2. Hero Section -->
+    <section class="relative bg-obsidian-950 text-white overflow-hidden">
+      <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#e08d3c 1px, transparent 1px); background-size: 28px 28px;"></div>
+      <div class="absolute -top-24 -right-24 w-96 h-96 bg-timber-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Hero Left Copy -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-timber-500/30 text-amber-400 text-xs sm:text-sm font-semibold">
+              <span class="w-2 h-2 rounded-full bg-timber-500"></span>
+              Melbourne, Geelong, Ballarat, Bendigo &amp; Regional Victoria
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.08]">
+              Carpentry, <span class="text-timber-500">Painting</span> &amp; Renovations Built to Last.
+            </h1>
+
+            <p class="text-base sm:text-lg text-zinc-300 leading-relaxed max-w-2xl">
+              Dependable trade workmanship from <strong class="text-white">Matrix Carpentry Pty Ltd</strong> across <strong class="text-white">Melbourne, Geelong, Ballarat, Bendigo, and Regional Victoria</strong>. We partner with <strong class="text-white">homeowners</strong> on small jobs, repairs, decks, pergolas, doors, trims, and interior/exterior painting, and support <strong class="text-white">builders &amp; trade partners</strong> with framing, lock-up, fix-out, and multi-site painting capacity.
+            </p>
+
+            <!-- Hero Action Buttons -->
+            <div class="flex flex-col sm:flex-row gap-4 pt-2">
+            <a href="https://facebook.com/matrixcarpanter" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-base shadow-lg transition-all">
+                <span>Follow us on Facebook</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+            </a>
+                <button type="button" data-open-view="gallery" class="open-view-btn inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-timber-500 hover:bg-timber-400 text-obsidian-950 font-extrabold text-base shadow-lg transition-all">
+                <span>Gallery </span>
+               </button>
+            </div>
+
+
+            <!-- Trust Highlights -->
+            <div class="pt-6 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
+              <div class="flex items-start gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-amber-400 mt-1.5 shrink-0"></span>
+                <div>
+                  <p class="font-bold text-white">Metro &amp; Regional Coverage</p>
+                  <p class="text-xs text-zinc-400 mt-0.5">Melbourne, Geelong, Ballarat, Bendigo &amp; VIC</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-amber-400 mt-1.5 shrink-0"></span>
+                <div>
+                  <p class="font-bold text-white">Homeowners &amp; Builders</p>
+                  <p class="text-xs text-zinc-400 mt-0.5">Residential jobs &amp; trade crew support</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-amber-400 mt-1.5 shrink-0"></span>
+                <div>
+                  <p class="font-bold text-white">Plan &amp; Photo Quoting</p>
+                  <p class="text-xs text-zinc-400 mt-0.5">Upload PDF plans or site photos directly</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Right Spotlight: Brand & Coverage Card -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl bg-obsidian-900 border border-white/10 p-6 sm:p-8 shadow-2xl space-y-6">
+              <div class="flex items-center gap-4 pb-5 border-b border-white/10">
+                <img
+                  src="logo.png"
+                  onerror="if(!this.dataset.t1){this.dataset.t1='1';this.src='logo.png.PNG';}else if(!this.dataset.t2){this.dataset.t2='1';this.src='logo.jpg';}else if(!this.dataset.t3){this.dataset.t3='1';this.src='logo.jpeg';}else{this.style.display='none';}"
+                  alt="Matrix Carpentry Pty Ltd Logo"
+                  class="w-16 h-16 rounded-2xl object-contain bg-obsidian-950 border border-timber-500/30 p-1.5 shrink-0"
+                />
+                <div>
+                  <div class="leading-none">
+                    <span class="block text-xl font-black tracking-wider text-white">MATRIX</span>
+                    <span class="block text-[10px] font-bold tracking-[0.28em] text-timber-500 mt-1">CARPENTRY PTY LTD</span>
+                  </div>
+                  <p class="text-xs font-medium text-zinc-400 mt-2">Licensed &amp; Insured Victorian Trade Crew</p>
+                </div>
+              </div>
+
+              <div class="space-y-3 text-sm">
+                <div class="flex items-center justify-between py-2 border-b border-white/5">
+                  <span class="text-zinc-400">Website</span>
+                  <a href="https://www.matrixcarpentry.com" class="font-semibold text-timber-400 hover:underline">www.matrixcarpentry.com</a>
+                </div>
+                <div class="flex items-center justify-between py-2 border-b border-white/5">
+                  <span class="text-zinc-400">Primary Email</span>
+                  <a href="mailto:info@matrixcarpentry.com" class="font-semibold text-white hover:text-timber-400">info@matrixcarpentry.com</a>
+                </div>
+                <div class="flex items-start justify-between gap-4 py-2">
+                  <span class="text-zinc-400 shrink-0">Regions</span>
+                  <span class="font-semibold text-zinc-200 text-right">Melbourne, Geelong, Ballarat, Bendigo &amp; Regional Victoria</span>
+                </div>
+              </div>
+
+              <div class="rounded-xl bg-obsidian-950/90 border border-white/10 p-4 space-y-2">
+                <p class="text-xs font-bold uppercase tracking-wider text-amber-400">Combined Carpentry &amp; Painting</p>
+                <p class="text-xs text-zinc-300 leading-relaxed">
+                  One coordinated team for timber builds, lock-up/fix-out, surface preparation, and clean interior/exterior coatings across metropolitan and regional sites.
+                </p>
+              </div>
+
+              <a href="#free-quote" class="block w-full text-center py-3.5 px-4 rounded-xl bg-timber-500 hover:bg-timber-400 text-obsidian-950 font-extrabold text-sm transition-colors">
+                Request Your Free Quote →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Services Section + Homeowners vs. Builders Comparison + 4-Step Process -->
+    <section id="services" class="py-16 sm:py-24 bg-white scroll-mt-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <p class="text-xs sm:text-sm font-bold uppercase tracking-wider text-timber-700">Core Trade Capabilities</p>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-zinc-900 mt-2 tracking-tight">
+            Carpentry, Painting &amp; Renovations
+          </h2>
+          <p class="text-zinc-600 text-base sm:text-lg mt-3 leading-relaxed">
+            Reliable, clean workmanship across residential homes, refreshes, full renovations, and builder packages throughout Melbourne, Geelong, Ballarat, Bendigo, and Regional Victoria.
+          </p>
+        </div>
+
+        <!-- Three Core Service Cards -->
+        <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-7">
+          <!-- Carpentry -->
+          <div class="rounded-2xl border border-stone-200 bg-[#F8F7F4] p-7 flex flex-col justify-between hover:border-timber-500 transition-colors">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-obsidian-950 text-timber-500 flex items-center justify-center font-black text-base mb-5">01</div>
+              <h3 class="text-2xl font-bold text-zinc-900">Carpentry</h3>
+              <p class="text-sm text-zinc-600 mt-2 leading-relaxed">
+                Structural framing, outdoor timber structures, lock-up, and sharp second-fix finishes.
+              </p>
+              <ul class="mt-5 space-y-2.5 text-sm text-zinc-700">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-timber-700 font-bold">•</span>
+                  <span>Wall framing, structural alterations &amp; lock-up carpentry</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-timber-700 font-bold">•</span>
+                  <span>Internal &amp; external doors, jambs, locks, architraves &amp; skirting</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-timber-700 font-bold">•</span>
+                  <span>Hardwood &amp; composite decks, pergolas, verandas &amp; timber repairs</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-timber-700 font-bold">•</span>
+                  <span>Multi-site fix-out carpentry support for builders &amp; trade partners</span>
+                </li>
+              </ul>
+            </div>
+            <div class="mt-7 pt-4 border-t border-stone-200">
+              <a href="#free-quote" data-select-service="Carpentry" class="quote-jump-link inline-flex items-center gap-1.5 text-sm font-bold text-timber-800 hover:text-timber-600">
+                Quote Carpentry <span>→</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Painting -->
+          <div class="rounded-2xl border border-stone-200 bg-[#F8F7F4] p-7 flex flex-col justify-between hover:border-timber-500 transition-colors">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-obsidian-950 text-timber-500 flex items-center justify-center font-black text-base mb-5">02</div>
+              <h3 class="text-2xl font-bold text-zinc-900">Painting</h3>
+              <p class="text-sm text-zinc-600 mt-2 leading-relaxed">
+                Thorough surface preparation, crisp cut lines, and durable interior &amp; exterior coatings.
+              </p>
+              <ul class="mt-5 space-y-2.5 text-sm text-zinc-700">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-timber-700 font-bold">•</span>
+                  <span>Interior walls, ceilings, trims, doors, skirting &amp; feature walls</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-timber-700 font-bold">•</span>
+                  <span>Exterior weatherboards, render, eaves, fascia &amp; timber coatings</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-timber-700 font-bold">•</span>
+                  <span>Detailed patching, gap filling, sanding, priming &amp; stain blocking</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-timber-700 font-bold">•</span>
+                  <span>Full-house and regional commercial/residential paint packages</span>
+                </li>
+              </ul>
+            </div>
+            <div class="mt-7 pt-4 border-t border-stone-200">
+              <a href="#free-quote" data-select-service="Painting" class="quote-jump-link inline-flex items-center gap-1.5 text-sm font-bold text-timber-800 hover:text-timber-600">
+                Quote Painting <span>→</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Renovations -->
+          <div class="rounded-2xl border-2 border-timber-500/50 bg-timber-50/40 p-7 flex flex-col justify-between hover:border-timber-500 transition-colors">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <div class="w-12 h-12 rounded-xl bg-timber-500 text-obsidian-950 flex items-center justify-center font-black text-base">03</div>
+                <span class="px-3 py-1 rounded-full bg-obsidian-950 text-amber-400 text-xs font-bold">Carpentry + Paint</span>
+              </div>
+              <h3 class="text-2xl font-bold text-zinc-900">Renovations</h3>
+              <p class="text-sm text-zinc-600 mt-2 leading-relaxed">
+                Full room updates plus structural &amp; cosmetic carpentry and painting packages.
+              </p>
+              <ul class="mt-5 space-y-2.5 text-sm text-zinc-700">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-timber-700 font-bold">•</span>
+                  <span>Full room refreshes, living spaces, hallways &amp; layout updates</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-timber-700 font-bold">•</span>
+                  <span>Replacing dated doors, skirting &amp; trims followed by full repaint</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-timber-700 font-bold">•</span>
+                  <span>Outdoor deck &amp; pergola builds finished with protective coatings</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-timber-700 font-bold">•</span>
+                  <span>Pre-sale &amp; investment property upgrades across Victoria</span>
+                </li>
+              </ul>
+            </div>
+            <div class="mt-7 pt-4 border-t border-timber-200">
+              <a href="#free-quote" data-select-service="Renovations" class="quote-jump-link inline-flex items-center gap-1.5 text-sm font-bold text-timber-800 hover:text-timber-600">
+                Quote Renovation <span>→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Residential Homeowners vs. Builders & Trade Partners -->
+        <div class="mt-14 grid grid-cols-1 lg:grid-cols-2 gap-7">
+          <div class="rounded-2xl bg-obsidian-950 text-white p-7 sm:p-8 border border-white/10">
+            <div class="inline-block px-3 py-1 rounded-lg bg-timber-500/20 border border-timber-500/40 text-amber-400 text-xs font-bold uppercase tracking-wider">
+              Residential Homeowners
+            </div>
+            <h3 class="text-2xl font-extrabold mt-3">Small Jobs, Repairs, Refreshes &amp; Renovations</h3>
+            <p class="text-sm text-zinc-300 mt-2 leading-relaxed">
+              Ideal for homeowners wanting one dependable crew to repair, build, and paint cleanly without juggling separate contractors.
+            </p>
+            <ul class="mt-5 space-y-2.5 text-sm text-zinc-200">
+              <li>• Small carpentry repairs, door hanging, trims, decks &amp; pergolas</li>
+              <li>• Interior &amp; exterior house painting with thorough surface prep</li>
+              <li>• Room refreshes and combined carpentry + painting renovations</li>
+              <li>• Clean daily pack-up and transparent written quotes</li>
+            </ul>
+          </div>
+
+          <div class="rounded-2xl bg-[#F8F7F4] text-zinc-900 p-7 sm:p-8 border border-stone-200">
+            <div class="inline-block px-3 py-1 rounded-lg bg-obsidian-950 text-amber-400 text-xs font-bold uppercase tracking-wider">
+              Builders &amp; Trade Partners
+            </div>
+            <h3 class="text-2xl font-extrabold mt-3">Reliable Crews Across Metro &amp; Regional Victoria</h3>
+            <p class="text-sm text-zinc-600 mt-2 leading-relaxed">
+              Scalable carpentry and painting crews ready for residential builds, multi-unit sites, and regional projects in Melbourne, Geelong, Ballarat, Bendigo &amp; Regional VIC.
+            </p>
+            <ul class="mt-5 space-y-2.5 text-sm text-zinc-700">
+              <li>• Framing, lock-up, and second-fix carpentry (doors, jambs, trims)</li>
+              <li>• Full interior &amp; exterior paint packages to handover standard</li>
+              <li>• Multi-site &amp; regional capacity with consistent site coordination</li>
+              <li>• Upload architectural PDF plans and schedules directly for pricing</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 4-Step Quote-to-Completion Process -->
+        <div id="process" class="mt-16 pt-14 border-t border-stone-200 scroll-mt-24">
+          <div class="max-w-2xl">
+            <p class="text-xs sm:text-sm font-bold uppercase tracking-wider text-timber-700">How We Work</p>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-zinc-900 mt-1.5">Simple 4-Step Quote &amp; Build Process</h3>
+          </div>
+
+          <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="p-6 rounded-2xl bg-[#F8F7F4] border border-stone-200">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-obsidian-950 text-amber-400 font-extrabold text-sm">1</span>
+              <h4 class="text-lg font-bold text-zinc-900 mt-4">1. Send Details &amp; Plans</h4>
+              <p class="text-sm text-zinc-600 mt-2 leading-relaxed">
+                Submit your suburb/region, project scope, and any PDF plans or site photos through our quote form or email.
+              </p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-[#F8F7F4] border border-stone-200">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-timber-500 text-obsidian-950 font-extrabold text-sm">2</span>
+              <h4 class="text-lg font-bold text-zinc-900 mt-4">2. Scope &amp; Measure</h4>
+              <p class="text-sm text-zinc-600 mt-2 leading-relaxed">
+                We review your drawings or arrange a site measure across Melbourne, Geelong, Ballarat, Bendigo, or Regional VIC.
+              </p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-[#F8F7F4] border border-stone-200">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-obsidian-950 text-amber-400 font-extrabold text-sm">3</span>
+              <h4 class="text-lg font-bold text-zinc-900 mt-4">3. Clear Written Quote</h4>
+              <p class="text-sm text-zinc-600 mt-2 leading-relaxed">
+                Receive an itemised, straightforward written quote outlining inclusions, materials, and schedule before work begins.
+              </p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-[#F8F7F4] border border-stone-200">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-timber-500 text-obsidian-950 font-extrabold text-sm">4</span>
+              <h4 class="text-lg font-bold text-zinc-900 mt-4">4. Clean Build &amp; Handover</h4>
+              <p class="text-sm text-zinc-600 mt-2 leading-relaxed">
+                Our crew completes the carpentry and painting cleanly, inspects every finish with you, and hands over a tidy site.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Latest Projects Preview (Shows Only Latest 3 Uploaded Projects; All Projects in Gallery) -->
+    <section id="latest-projects" class="py-14 sm:py-20 bg-[#F8F7F4] border-y border-stone-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <p class="text-xs sm:text-sm font-bold uppercase tracking-wider text-timber-700">Recent Highlights</p>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-zinc-900 mt-1.5 tracking-tight">Latest Uploaded Projects</h2>
+            <p class="text-sm text-zinc-600 mt-2">A preview of our newest carpentry, painting, and renovation jobs. Open the Gallery to browse all completed projects.</p>
+          </div>
+          <button type="button" data-open-view="gallery" class="open-view-btn self-start sm:self-auto inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-obsidian-950 hover:bg-obsidian-850 text-amber-400 font-extrabold text-xs sm:text-sm transition-colors">
+            <span>View All Projects in Gallery →</span>
+          </button>
+        </div>
+
+        <div id="home-latest-projects-grid" class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-7"></div>
+      </div>
+    </section>
+
+    <!-- 5. Coverage Section -->
+    <section id="coverage" class="py-14 sm:py-20 bg-white border-b border-stone-200 scroll-mt-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div class="max-w-2xl">
+            <p class="text-xs sm:text-sm font-bold uppercase tracking-wider text-timber-700">Where We Work</p>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-zinc-900 mt-2 tracking-tight">
+              Servicing Melbourne, Geelong, Ballarat, Bendigo &amp; Regional Victoria
+            </h2>
+            <p class="text-sm sm:text-base text-zinc-600 mt-3 leading-relaxed">
+              Whether it is a residential repair in metropolitan Melbourne or a builder carpentry and painting package in Geelong, Ballarat, Bendigo, or wider Regional Victoria, our crews travel equipped to deliver on schedule.
+            </p>
+          </div>
+          <div class="shrink-0">
+            <a href="#free-quote" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-obsidian-950 hover:bg-obsidian-850 text-white font-bold text-sm transition-colors">
+              Check Availability in Your Area →
+            </a>
+          </div>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+          <!-- Melbourne -->
+          <button type="button" data-region="Melbourne, VIC" class="region-select-card group text-left rounded-2xl bg-[#F8F7F4] border border-stone-200 hover:border-timber-500 overflow-hidden shadow-sm hover:shadow-lg transition-all flex flex-col focus:outline-none focus:ring-2 focus:ring-timber-500">
+            <div class="relative h-44 w-full bg-obsidian-900 overflow-hidden">
+              <img
+                src="melbourne.jpg"
+                onerror="if(!this.dataset.t1){this.dataset.t1='1';this.src='melbourne.jpg.jpg';}else if(!this.dataset.t2){this.dataset.t2='1';this.src='melbourne.png';}else{this.style.display='none';}"
+                alt="Melbourne Victoria"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/90 via-obsidian-950/30 to-transparent"></div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-obsidian-950/80 backdrop-blur-sm border border-white/10 text-[10px] font-bold uppercase tracking-wider text-amber-400">
+                Metro Hub
+              </span>
+              <h3 class="absolute bottom-3 left-4 right-4 text-xl font-extrabold text-white tracking-tight">Melbourne</h3>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <p class="text-xs text-zinc-600 leading-relaxed">Northern, Western, Eastern, Inner &amp; South-Eastern Melbourne suburbs.</p>
+              <span class="mt-3 inline-flex items-center gap-1 text-xs font-bold text-timber-800 group-hover:text-timber-600">
+                Quote in Melbourne <span>→</span>
+              </span>
+            </div>
+          </button>
+
+          <!-- Geelong -->
+          <button type="button" data-region="Geelong, VIC" class="region-select-card group text-left rounded-2xl bg-[#F8F7F4] border border-stone-200 hover:border-timber-500 overflow-hidden shadow-sm hover:shadow-lg transition-all flex flex-col focus:outline-none focus:ring-2 focus:ring-timber-500">
+            <div class="relative h-44 w-full bg-obsidian-900 overflow-hidden">
+              <img
+                src="geelong.jpg"
+                onerror="if(!this.dataset.t1){this.dataset.t1='1';this.src='geelong.jpg.jpg';}else if(!this.dataset.t2){this.dataset.t2='1';this.src='geelong.png';}else{this.style.display='none';}"
+                alt="Geelong Victoria"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/90 via-obsidian-950/30 to-transparent"></div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-obsidian-950/80 backdrop-blur-sm border border-white/10 text-[10px] font-bold uppercase tracking-wider text-amber-400">
+                Surf Coast &amp; Bay
+              </span>
+              <h3 class="absolute bottom-3 left-4 right-4 text-xl font-extrabold text-white tracking-tight">Geelong</h3>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <p class="text-xs text-zinc-600 leading-relaxed">Greater Geelong, Bellarine Peninsula &amp; surrounding growth corridors.</p>
+              <span class="mt-3 inline-flex items-center gap-1 text-xs font-bold text-timber-800 group-hover:text-timber-600">
+                Quote in Geelong <span>→</span>
+              </span>
+            </div>
+          </button>
+
+          <!-- Ballarat -->
+          <button type="button" data-region="Ballarat, VIC" class="region-select-card group text-left rounded-2xl bg-[#F8F7F4] border border-stone-200 hover:border-timber-500 overflow-hidden shadow-sm hover:shadow-lg transition-all flex flex-col focus:outline-none focus:ring-2 focus:ring-timber-500">
+            <div class="relative h-44 w-full bg-obsidian-900 overflow-hidden">
+              <img
+                src="ballarat.jpg"
+                onerror="if(!this.dataset.t1){this.dataset.t1='1';this.src='ballarat.jpg.jpg';}else if(!this.dataset.t2){this.dataset.t2='1';this.src='ballarat.png';}else{this.style.display='none';}"
+                alt="Ballarat Victoria"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/90 via-obsidian-950/30 to-transparent"></div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-obsidian-950/80 backdrop-blur-sm border border-white/10 text-[10px] font-bold uppercase tracking-wider text-amber-400">
+                Central Highlands
+              </span>
+              <h3 class="absolute bottom-3 left-4 right-4 text-xl font-extrabold text-white tracking-tight">Ballarat</h3>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <p class="text-xs text-zinc-600 leading-relaxed">Ballarat metro, heritage weatherboard homes &amp; new residential estates.</p>
+              <span class="mt-3 inline-flex items-center gap-1 text-xs font-bold text-timber-800 group-hover:text-timber-600">
+                Quote in Ballarat <span>→</span>
+              </span>
+            </div>
+          </button>
+
+          <!-- Bendigo -->
+          <button type="button" data-region="Bendigo, VIC" class="region-select-card group text-left rounded-2xl bg-[#F8F7F4] border border-stone-200 hover:border-timber-500 overflow-hidden shadow-sm hover:shadow-lg transition-all flex flex-col focus:outline-none focus:ring-2 focus:ring-timber-500">
+            <div class="relative h-44 w-full bg-obsidian-900 overflow-hidden">
+              <img
+                src="bendigo.jpg"
+                onerror="if(!this.dataset.t1){this.dataset.t1='1';this.src='bendigo.jpg.jpg';}else if(!this.dataset.t2){this.dataset.t2='1';this.src='bendigo.png';}else{this.style.display='none';}"
+                alt="Bendigo Victoria"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/90 via-obsidian-950/30 to-transparent"></div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-obsidian-950/80 backdrop-blur-sm border border-white/10 text-[10px] font-bold uppercase tracking-wider text-amber-400">
+                Loddon Campaspe
+              </span>
+              <h3 class="absolute bottom-3 left-4 right-4 text-xl font-extrabold text-white tracking-tight">Bendigo</h3>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <p class="text-xs text-zinc-600 leading-relaxed">Greater Bendigo residential renovations &amp; multi-site builder packages.</p>
+              <span class="mt-3 inline-flex items-center gap-1 text-xs font-bold text-timber-800 group-hover:text-timber-600">
+                Quote in Bendigo <span>→</span>
+              </span>
+            </div>
+          </button>
+
+          <!-- Regional Victoria -->
+          <button type="button" data-region="Regional Victoria" class="region-select-card group text-left rounded-2xl bg-obsidian-950 text-white border border-obsidian-950 hover:border-timber-500 overflow-hidden shadow-sm hover:shadow-lg transition-all flex flex-col focus:outline-none focus:ring-2 focus:ring-timber-500">
+            <div class="relative h-44 w-full bg-obsidian-900 overflow-hidden">
+              <img
+                src="regional-vic.jpg"
+                onerror="if(!this.dataset.t1){this.dataset.t1='1';this.src='regional-vic.jpg.jpg';}else if(!this.dataset.t2){this.dataset.t2='1';this.src='regional-vic.png';}else{this.style.display='none';}"
+                alt="Regional Victoria"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/35 to-transparent"></div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-timber-500 text-obsidian-950 text-[10px] font-extrabold uppercase tracking-wider">
+                Statewide
+              </span>
+              <h3 class="absolute bottom-3 left-4 right-4 text-xl font-extrabold text-white tracking-tight">Regional Victoria</h3>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <p class="text-xs text-zinc-300 leading-relaxed">Macedon Ranges, Mitchell Shire, Goulburn Valley &amp; regional builds across VIC.</p>
+              <span class="mt-3 inline-flex items-center gap-1 text-xs font-bold text-timber-400 group-hover:text-timber-300">
+                Quote Regional VIC <span>→</span>
+              </span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- 6. Request Free Quote Form & Direct Email Section -->
+    <section id="free-quote" class="py-16 sm:py-24 bg-obsidian-950 text-white scroll-mt-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+          <!-- Left Column: Direct Contact Box -->
+          <div class="lg:col-span-5 space-y-6">
+            <p class="text-xs sm:text-sm font-bold uppercase tracking-wider text-amber-400">Free Quote Request</p>
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">
+              Request a Free Quote from Matrix Carpentry Pty Ltd
+            </h2>
+            <p class="text-sm sm:text-base text-zinc-300 leading-relaxed">
+              Send your job details, site photos, or PDF architectural plans for carpentry, painting, or renovations across <strong class="text-white">Melbourne, Geelong, Ballarat, Bendigo, and Regional Victoria</strong>.
+            </p>
+
+            <div class="rounded-2xl bg-obsidian-900 border border-white/10 p-6 space-y-5">
+              <h3 class="text-base font-extrabold text-white border-b border-white/10 pb-3">Direct Email &amp; Coverage</h3>
+
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Primary Quote &amp; Enquiry Email</p>
+                <a href="mailto:info@matrixcarpentry.com" class="text-lg font-extrabold text-timber-400 hover:text-timber-300 transition-colors break-all">info@matrixcarpentry.com</a>
+              </div>
+
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Official Website</p>
+                <a href="https://www.matrixcarpentry.com" class="text-base font-bold text-white hover:text-timber-400 transition-colors">www.matrixcarpentry.com</a>
+              </div>
+
+              <div class="pt-3 border-t border-white/10 text-xs text-zinc-300 leading-relaxed">
+                <strong class="text-white">Service Areas:</strong> Melbourne, Geelong, Ballarat, Bendigo, and Regional Victoria.
+              </div>
+            </div>
+          </div>
+
+        <!-- Right Column: Interactive Quote Form -->
+          <div class="lg:col-span-7">
+            <div class="bg-white text-zinc-900 rounded-2xl p-6 sm:p-8 lg:p-10 shadow-2xl">
+              <form id="quote-request-form" novalidate class="space-y-5">
+                <!-- Client Type Selector -->
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-zinc-500 mb-2">Client Type</label>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <label class="cursor-pointer">
+                      <input type="radio" name="clientType" value="Homeowner" checked class="peer sr-only" />
+                      <div class="px-4 py-3 rounded-xl border-2 border-stone-200 text-center text-sm font-bold text-zinc-700 peer-checked:border-timber-500 peer-checked:bg-timber-50 peer-checked:text-zinc-900 transition-all">
+                        Homeowner
+                      </div>
+                    </label>
+                    <label class="cursor-pointer">
+                      <input type="radio" name="clientType" value="Builder / Trade Partner" class="peer sr-only" />
+                      <div class="px-4 py-3 rounded-xl border-2 border-stone-200 text-center text-sm font-bold text-zinc-700 peer-checked:border-timber-500 peer-checked:bg-timber-50 peer-checked:text-zinc-900 transition-all">
+                        Builder / Trade Partner
+                      </div>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Name, Contact Number & Email -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="client-name" class="block text-sm font-bold text-zinc-800 mb-1.5">
+                      Name <span class="text-red-600">*</span>
+                    </label>
+                    <input type="text" id="client-name" name="clientName" required placeholder="Your full name or company"
+                      class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-timber-500 focus:border-timber-500 transition" />
+                    <p class="field-error hidden text-xs text-red-600 font-semibold mt-1">Please enter your name.</p>
+                  </div>
+
+                  <div>
+                    <label for="client-phone" class="block text-sm font-bold text-zinc-800 mb-1.5">
+                      Contact Number <span class="text-red-600">*</span>
+                    </label>
+                    <input type="tel" id="client-phone" name="phone" required placeholder="e.g. 04XX XXX XXX"
+                      class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-timber-500 focus:border-timber-500 transition" />
+                    <p class="field-error hidden text-xs text-red-600 font-semibold mt-1">Please enter a valid contact number.</p>
+                  </div>
+                </div>
+
+                <!-- Email & Suburb / Region -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="client-email" class="block text-sm font-bold text-zinc-800 mb-1.5">
+                      Email <span class="text-red-600">*</span>
+                    </label>
+                    <input type="email" id="client-email" name="email" required placeholder="you@example.com"
+                      class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-timber-500 focus:border-timber-500 transition" />
+                    <p class="field-error hidden text-xs text-red-600 font-semibold mt-1">Please enter a valid email address.</p>
+                  </div>
+
+                  <div>
+                    <label for="client-address" class="block text-sm font-bold text-zinc-800 mb-1.5">
+                      Suburb / Region <span class="text-red-600">*</span>
+                    </label>
+                    <input type="text" id="client-address" name="address" required placeholder="e.g. Melbourne, Geelong, Ballarat, Bendigo"
+                      class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-timber-500 focus:border-timber-500 transition" />
+                    <p class="field-error hidden text-xs text-red-600 font-semibold mt-1">Please enter your suburb or region.</p>
+                  </div>
+                </div>
+
+                <!-- Service Needed Checkboxes -->
+                <div>
+                  <span class="block text-sm font-bold text-zinc-800 mb-2">
+                    Service Needed <span class="text-red-600">*</span>
+                  </span>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <label class="cursor-pointer">
+                      <input type="checkbox" name="servicesNeeded" value="Carpentry" checked class="peer sr-only service-checkbox" />
+                      <div class="px-4 py-3 rounded-xl border-2 border-stone-200 text-sm font-bold text-zinc-700 peer-checked:border-timber-500 peer-checked:bg-timber-50 peer-checked:text-zinc-900 flex items-center justify-between transition-all">
+                        <span>Carpentry</span>
+                        <span class="text-xs font-extrabold text-timber-700">✓</span>
+                      </div>
+                    </label>
+                    <label class="cursor-pointer">
+                      <input type="checkbox" name="servicesNeeded" value="Painting" class="peer sr-only service-checkbox" />
+                      <div class="px-4 py-3 rounded-xl border-2 border-stone-200 text-sm font-bold text-zinc-700 peer-checked:border-timber-500 peer-checked:bg-timber-50 peer-checked:text-zinc-900 flex items-center justify-between transition-all">
+                        <span>Painting</span>
+                        <span class="text-xs font-extrabold text-timber-700">✓</span>
+                      </div>
+                    </label>
+                    <label class="cursor-pointer">
+                      <input type="checkbox" name="servicesNeeded" value="Renovations" class="peer sr-only service-checkbox" />
+                      <div class="px-4 py-3 rounded-xl border-2 border-stone-200 text-sm font-bold text-zinc-700 peer-checked:border-timber-500 peer-checked:bg-timber-50 peer-checked:text-zinc-900 flex items-center justify-between transition-all">
+                        <span>Renovations</span>
+                        <span class="text-xs font-extrabold text-timber-700">✓</span>
+                      </div>
+                    </label>
+                  </div>
+                  <p id="service-checkbox-error" class="hidden text-xs text-red-600 font-semibold mt-1">Please select at least one service.</p>
+                </div>
+
+                <!-- Project Details -->
+                <div>
+                  <label for="project-description" class="block text-sm font-bold text-zinc-800 mb-1.5">
+                    Project Details <span class="text-red-600">*</span>
+                  </label>
+                  <textarea id="project-description" name="description" rows="4" required
+                    placeholder="Tell us about your carpentry, painting, or renovation scope, approximate dimensions/rooms, and target dates..."
+                    class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-timber-500 focus:border-timber-500 transition"></textarea>
+                  <p class="field-error hidden text-xs text-red-600 font-semibold mt-1">Please enter your project details.</p>
+                </div>
+
+                <!-- Submit & Direct Mailto Fallback -->
+                <div class="space-y-3 pt-1">
+                  <button type="submit" class="w-full py-4 px-6 rounded-xl bg-timber-500 hover:bg-timber-400 text-obsidian-950 font-extrabold text-base shadow-md transition-colors">
+                    Prepare Free Quote Request
+                  </button>
+                  <p class="text-center text-xs text-zinc-500">
+                    Prefer sending directly from your email app?
+                    <a href="mailto:info@matrixcarpentry.com?subject=Free%20Quote%20Request%20-%20Matrix%20Carpentry%20Pty%20Ltd" class="font-bold text-timber-800 hover:underline">
+                      Email info@matrixcarpentry.com directly
+                    </a>
+                  </p>
+                </div>
+              </form>
+
+              <!-- Clear Submit Confirmation Box -->
+              <div id="quote-confirmation-panel" class="hidden mt-6 rounded-2xl bg-emerald-50 border border-emerald-200 p-5 sm:p-6 space-y-4">
+                <div class="flex items-start justify-between gap-4">
+                  <div>
+                    <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">Quote Summary Ready &amp; Saved</p>
+                    <h3 class="text-lg font-extrabold text-zinc-900 mt-0.5">Send Your Request to Matrix Carpentry Pty Ltd</h3>
+                  </div>
+                  <button id="reset-quote-btn" type="button" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-white border border-emerald-300 text-emerald-900 hover:bg-emerald-100 transition-colors">
+                    Reset
+                  </button>
+                </div>
+
+                <div id="quote-summary-content" class="text-xs sm:text-sm text-zinc-700 bg-white rounded-xl border border-emerald-200 p-4 space-y-1.5"></div>
+
+                <p class="text-xs text-zinc-600">
+                  Click below to open your email pre-filled to <strong class="text-zinc-900">info@matrixcarpentry.com</strong>, or copy the quote summary to keep a record.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-3">
+                  <a id="quote-mailto-link" href="mailto:info@matrixcarpentry.com" class="flex-1 text-center py-3 px-4 rounded-xl bg-obsidian-950 hover:bg-obsidian-900 text-white font-bold text-sm transition-colors">
+                    Send via Email to info@matrixcarpentry.com
+                  </a>
+                  <button id="copy-quote-btn" type="button" class="flex-1 py-3 px-4 rounded-xl bg-timber-500 hover:bg-timber-400 text-obsidian-950 font-extrabold text-sm transition-colors">
+                    Copy Quote Details
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== VIEW 2: FULL PROJECT GALLERY PAGE ==================== -->
+  <section id="view-gallery" class="page-view hidden py-12 sm:py-16 bg-[#F8F7F4] min-h-[75vh]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Top Bar -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-stone-200">
+        <div>
+          <button type="button" data-open-view="home" class="open-view-btn inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-timber-700 hover:text-timber-600 mb-3">
+            <span>← Back to Home</span>
+          </button>
+          <h1 class="text-3xl sm:text-5xl font-black text-zinc-900 tracking-tight">Completed Work Across Victoria</h1>
+          <p class="text-sm sm:text-base text-zinc-600 mt-3 max-w-2xl leading-relaxed">
+            Take a closer look at completed carpentry, painting, room refreshes, and combined renovation projects delivered for residential homeowners and builders across Melbourne, Geelong, Ballarat, Bendigo, and Regional Victoria. Click any project card to browse multiple photos and full project details.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="https://facebook.com/matrixcarpanter" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-[#1877F2] hover:bg-[#166FE5] text-white font-extrabold text-base shadow-lg transition-all">
+            <span>Follow us on Facebook</span>
+          </a>
+          <a href="#free-quote" data-view="home" data-scroll="#free-quote" class="nav-home-trigger inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-timber-500 hover:bg-timber-400 text-obsidian-950 text-xs sm:text-sm font-extrabold transition-colors">
+            Request Free Quote 
+          </a>
+        </div>
+      </div>
+
+      <!-- Filter Controls -->
+      <div class="mt-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div id="gallery-category-tabs" class="flex flex-wrap gap-2">
+          <button type="button" data-cat="All" class="gallery-cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-obsidian-950 text-amber-400 transition-colors">All Projects</button>
+          <button type="button" data-cat="Carpentry" class="gallery-cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-stone-200 text-zinc-700 hover:border-timber-500 transition-colors">Carpentry</button>
+          <button type="button" data-cat="Painting" class="gallery-cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-stone-200 text-zinc-700 hover:border-timber-500 transition-colors">Painting</button>
+          <button type="button" data-cat="Renovations" class="gallery-cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-stone-200 text-zinc-700 hover:border-timber-500 transition-colors">Renovations</button>
+          <button type="button" data-cat="Both Painting & Carpentry" class="gallery-cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-stone-200 text-zinc-700 hover:border-timber-500 transition-colors">Both Painting &amp; Carpentry</button>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <label for="gallery-place-filter" class="text-xs font-bold uppercase tracking-wider text-zinc-500">Filter by Place:</label>
+          <select id="gallery-place-filter" class="px-3.5 py-2 rounded-xl border border-stone-300 bg-white text-xs sm:text-sm font-bold text-zinc-800 focus:outline-none focus:ring-2 focus:ring-timber-500">
+            <option value="All">All Locations</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Gallery Grid (Shows ALL Projects) -->
+      <div id="gallery-projects-grid" class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 3: ADMIN PAGE ==================== -->
+  <section id="view-admin" class="page-view hidden py-12 sm:py-16 bg-[#F8F7F4] min-h-[75vh]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Admin Header -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-stone-200">
+        <div>
+          <button type="button" data-open-view="home" class="open-view-btn inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-timber-700 hover:text-timber-600 mb-2">
+            <span>← Back to Website</span>
+          </button>
+          <h1 class="text-2xl sm:text-4xl font-black text-zinc-900">Matrix Carpentry Admin Portal</h1>
+          <p class="text-xs sm:text-sm text-zinc-600 mt-1">Manage customer quote requests and upload or delete multi-photo gallery projects.</p>
+        </div>
+        <button id="admin-logout-btn" type="button" class="hidden self-start sm:self-auto px-4 py-2 rounded-xl bg-obsidian-950 text-white text-xs font-bold hover:bg-obsidian-850 transition-colors">
+          Lock Admin
+        </button>
+      </div>
+
+      <!-- Login Gate -->
+    <!-- Login Gate -->
+      <div id="admin-login-box" class="max-w-md mx-auto my-12 bg-white rounded-2xl border border-stone-200 p-7 shadow-lg">
+        <p class="text-xs font-bold uppercase tracking-wider text-timber-700">Restricted Access</p>
+        <h2 class="text-xl font-extrabold text-zinc-900 mt-1">Sign in to Admin</h2>
+        <p class="text-xs text-zinc-500 mt-1">Enter your admin password to view quote requests and manage gallery photos.</p>
+        <form id="admin-login-form" class="mt-5 space-y-4">
+          <div>
+            <label for="admin-password-input" class="block text-xs font-bold text-zinc-700 mb-1">Admin Password</label>
+            <input type="password" id="admin-password-input" required placeholder="Enter password" class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-timber-500" />
+            <p id="admin-login-error" class="hidden text-xs text-red-600 font-semibold mt-1">Incorrect password. Try again.</p>
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-timber-500 hover:bg-timber-400 text-obsidian-950 font-extrabold text-sm transition-colors">
+            Unlock Admin Dashboard
+          </button>
+        </form>
+      </div>
+
+      <!-- Unlocked Admin Dashboard -->
+      <div id="admin-dashboard" class="hidden mt-8 space-y-8">
+        <!-- Admin Tabs -->
+        <div class="flex flex-wrap gap-3">
+          <button type="button" data-admin-tab="quotes" class="admin-tab-btn px-5 py-2.5 rounded-xl bg-obsidian-950 text-amber-400 text-xs sm:text-sm font-extrabold transition-colors">
+            Quote Requests (<span id="admin-quote-count">0</span>)
+          </button>
+          <button type="button" data-admin-tab="gallery-mgr" class="admin-tab-btn px-5 py-2.5 rounded-xl bg-white border border-stone-300 text-zinc-800 text-xs sm:text-sm font-bold hover:border-timber-500 transition-colors">
+            Gallery Projects (<span id="admin-project-count">0</span>)
+          </button>
+        </div>
+
+        <!-- TAB A: QUOTE REQUESTS -->
+        <div id="admin-panel-quotes" class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-lg font-extrabold text-zinc-900">Submitted Quote Requests</h2>
+            <button id="admin-clear-quotes-btn" type="button" class="text-xs font-bold text-red-600 hover:underline">Clear All Quotes</button>
+          </div>
+          <div id="admin-quotes-list" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+        </div>
+
+        <!-- TAB B: UPLOAD & DELETE GALLERY PROJECTS -->
+        <div id="admin-panel-gallery-mgr" class="hidden space-y-8">
+          <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+            <h2 class="text-lg font-extrabold text-zinc-900">Upload New Gallery Project (Multiple Photos Supported)</h2>
+            <p class="text-xs text-zinc-500 mt-1">Select one or more photos for this project. The latest 3 projects also appear automatically on the homepage.</p>
+
+            <form id="admin-add-project-form" class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-xs font-bold text-zinc-700 mb-1">Project Title *</label>
+                <input type="text" id="adm-proj-title" required placeholder="e.g. Merbau Deck & Alfresco Pergola" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-timber-500" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-zinc-700 mb-1">Place / Suburb *</label>
+                <input type="text" id="adm-proj-place" required placeholder="e.g. Melbourne, VIC" value="Melbourne, VIC" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-timber-500" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-zinc-700 mb-1">Work Type *</label>
+                <select id="adm-proj-category" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-timber-500">
+                  <option value="Carpentry">Carpentry</option>
+                  <option value="Painting">Painting</option>
+                  <option value="Renovations">Renovations</option>
+                  <option value="Both Painting & Carpentry">Both Painting &amp; Carpentry</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-zinc-700 mb-1">Upload Project Photos (Select Multiple) *</label>
+                <input type="file" id="adm-proj-photos" accept="image/*" multiple required class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs bg-stone-50" />
+              </div>
+
+              <div class="md:col-span-2">
+                <label class="block text-xs font-bold text-zinc-700 mb-1">Project Description *</label>
+                <textarea id="adm-proj-desc" rows="3" required placeholder="Describe the carpentry, painting, materials, and finish..." class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-timber-500"></textarea>
+              </div>
+
+              <div class="md:col-span-2 flex items-center justify-between gap-4">
+                <span id="adm-upload-status" class="text-xs font-bold text-emerald-700"></span>
+                <button type="submit" class="px-6 py-3 rounded-xl bg-timber-500 hover:bg-timber-400 text-obsidian-950 font-extrabold text-sm transition-colors">
+                  Publish Project to Gallery
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div>
+            <h3 class="text-lg font-extrabold text-zinc-900 mb-4">Existing Gallery Projects</h3>
+            <div id="admin-projects-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MULTI-PHOTO PROJECT LIGHTBOX MODAL ==================== -->
+  <div id="project-lightbox" class="fixed inset-0 z-50 hidden bg-obsidian-950/95 backdrop-blur-md flex items-center justify-center p-3 sm:p-6">
+    <div class="relative w-full max-w-5xl bg-obsidian-900 border border-white/15 rounded-2xl overflow-hidden shadow-2xl text-white flex flex-col max-h-[92vh]">
+      <div class="flex items-center justify-between px-4 sm:px-6 py-3.5 border-b border-white/10 bg-obsidian-950">
+        <div class="min-w-0 pr-4">
+          <span id="lb-category" class="inline-block px-2.5 py-0.5 rounded bg-timber-500/20 text-amber-400 text-[11px] font-extrabold uppercase tracking-wider">Carpentry</span>
+          <span id="lb-place" class="text-xs text-zinc-400 ml-2">Melbourne, VIC</span>
+          <h3 id="lb-title" class="text-base sm:text-xl font-extrabold text-white truncate mt-0.5">Project Title</h3>
+        </div>
+        <button id="lb-close-btn" type="button" aria-label="Close Gallery Viewer" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-timber-500 hover:text-obsidian-950 flex items-center justify-center font-black text-lg transition-colors shrink-0">
+          ×
+        </button>
+      </div>
+
+      <div class="relative flex-1 bg-black flex items-center justify-center min-h-[260px] sm:min-h-[420px] overflow-hidden select-none">
+        <img id="lb-main-image" src="" alt="Project Photo" class="max-h-[55vh] w-auto max-w-full object-contain" />
+
+        <button id="lb-prev-btn" type="button" aria-label="Previous Photo" class="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-obsidian-950/85 hover:bg-timber-500 text-white hover:text-obsidian-950 border border-white/20 flex items-center justify-center font-black text-xl shadow-lg transition-colors">
+          ‹
+        </button>
+
+        <button id="lb-next-btn" type="button" aria-label="Next Photo" class="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-obsidian-950/85 hover:bg-timber-500 text-white hover:text-obsidian-950 border border-white/20 flex items-center justify-center font-black text-xl shadow-lg transition-colors">
+          ›
+        </button>
+
+        <span id="lb-counter" class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-obsidian-950/85 border border-white/15 text-xs font-bold text-amber-400">
+          1 / 1
+        </span>
+      </div>
+
+      <div class="p-4 sm:p-6 bg-obsidian-900 border-t border-white/10 space-y-3 overflow-y-auto">
+        <div id="lb-thumbnails" class="flex gap-2 overflow-x-auto pb-1"></div>
+        <p id="lb-description" class="text-xs sm:text-sm text-zinc-300 leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. Footer (Connected Gallery & Admin Links) -->
+  <footer class="bg-obsidian-950 text-zinc-400 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-white/10">
+        <!-- Brand Column -->
+        <div>
+          <div class="inline-flex items-center gap-3 px-3 py-2 rounded-xl bg-obsidian-900 border border-white/10">
+            <img
+              src="logo.png"
+              onerror="if(!this.dataset.t1){this.dataset.t1='1';this.src='logo.png.PNG';}else if(!this.dataset.t2){this.dataset.t2='1';this.src='logo.jpg';}else if(!this.dataset.t3){this.dataset.t3='1';this.src='logo.jpeg';}else{this.style.display='none';}"
+              alt="Matrix Carpentry Pty Ltd Logo"
+              class="h-10 w-10 rounded-lg object-contain bg-obsidian-950 shrink-0"
+            />
+            <div class="leading-none">
+              <span class="block text-base font-black tracking-wider text-white">MATRIX</span>
+              <span class="block text-[9px] font-bold tracking-[0.28em] text-timber-500 mt-1">CARPENTRY PTY LTD</span>
+            </div>
+          </div>
+          <p class="text-xs text-zinc-400 mt-4 leading-relaxed">
+            Carpentry, painting, and renovations for residential homeowners and builders across Melbourne, Geelong, Ballarat, Bendigo, and Regional Victoria.
+          </p>
+        </div>
+
+        <!-- Contact & Domain Column -->
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-white">Email &amp; Website</h3>
+          <ul class="mt-3 space-y-2 text-sm">
+            <li>Website: <a href="https://www.matrixcarpentry.com" class="text-timber-400 hover:underline">www.matrixcarpentry.com</a></li>
+            <li>Email: <a href="mailto:info@matrixcarpentry.com" class="text-white hover:text-timber-400">info@matrixcarpentry.com</a></li>
+            <li>Facebook: <a href="https://facebook.com/matrixcarpanter" target="_blank" rel="noopener noreferrer" class="text-timber-400 hover:underline">Follow us on Facebook</a></li>
+          </ul>
+        </div>
+
+        <!-- Service Areas & Quick Links Column -->
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-white">Service Areas &amp; Pages</h3>
+          <p class="text-xs text-zinc-400 mt-3 leading-relaxed">
+            Melbourne, Geelong, Ballarat, Bendigo, and Regional Victoria.
+          </p>
+          <div class="mt-4 flex flex-wrap items-center gap-4">
+            <a href="#free-quote" data-view="home" data-scroll="#free-quote" class="nav-home-trigger text-xs font-bold text-timber-400 hover:text-timber-300">Request a Free Quote →</a>
+            <button type="button" data-open-view="gallery" class="open-view-btn text-xs font-bold text-white hover:text-timber-400">Gallery</button>
+            <button type="button" data-open-view="admin" class="open-view-btn text-xs font-semibold text-zinc-500 hover:text-timber-400">Admin</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500">
+        <p>© <span id="footer-year">2026</span> Matrix Carpentry Pty Ltd. All rights reserved.</p>
+        <div class="flex items-center gap-4">
+          <button type="button" data-open-view="home" class="open-view-btn hover:text-zinc-300">Home</button>
+          <span>•</span>
+          <button type="button" data-open-view="gallery" class="open-view-btn hover:text-zinc-300">Gallery</button>
+          <span>•</span>
+          <button type="button" data-open-view="admin" class="open-view-btn hover:text-zinc-300">Admin</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  
+  <!-- Interactive JavaScript -->
+  <script>
+    (function () {
+      try {
+        const yearEl = document.getElementById('footer-year');
+        if (yearEl) {
+          yearEl.textContent = String(new Date().getFullYear());
+        }
+
+        // ==================== STORAGE & DEFAULT DATA ====================
+        const PROJECTS_STORAGE_KEY = 'matrix_carpentry_projects_v1';
+        const QUOTES_STORAGE_KEY = 'matrix_carpentry_quotes_v1';
+        const ADMIN_PASSCODE = 'matrix2026';
+
+        const DEFAULT_PROJECTS = [
+          {
+            id: 'proj-1',
+            title: 'Hardwood Alfresco Deck & Pergola',
+            place: 'Melbourne, VIC',
+            category: 'Carpentry',
+            images: ['melbourne.jpg', 'regional-vic.jpg'],
+            description: 'Built a custom Merbau entertaining deck, structural posts, rafters, and privacy screening with clean joinery and weather-resistant timber oil.'
+          },
+          {
+            id: 'proj-2',
+            title: 'Coastal Home Interior Refresh',
+            place: 'Geelong, VIC',
+            category: 'Both Painting & Carpentry',
+            images: ['geelong.jpg', 'bendigo.jpg'],
+            description: 'Upgraded internal doors, skirting, and architraves, installed VJ wall panelling, and completed a full interior ceiling, wall, and trim repaint.'
+          },
+          {
+            id: 'proj-3',
+            title: 'Heritage Weatherboard & Veranda Repaint',
+            place: 'Ballarat, VIC',
+            category: 'Painting',
+            images: ['ballarat.jpg', 'melbourne.jpg'],
+            description: 'Thoroughly washed, sanded, filled timber joints, primed exposed boards, and applied durable exterior coatings across cladding, eaves, and trims.'
+          }
+        ];
+
+        function getProjects() {
+          try {
+            const raw = localStorage.getItem(PROJECTS_STORAGE_KEY);
+            if (!raw) {
+              localStorage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify(DEFAULT_PROJECTS));
+              return [...DEFAULT_PROJECTS];
+            }
+            const parsed = JSON.parse(raw);
+            return Array.isArray(parsed) ? parsed : [...DEFAULT_PROJECTS];
+          } catch (e) {
+            return [...DEFAULT_PROJECTS];
+          }
+        }
+
+        function saveProjects(list) {
+          localStorage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify(list));
+          renderHomeLatestProjects();
+        }
+
+        function getQuotes() {
+          try {
+            const raw = localStorage.getItem(QUOTES_STORAGE_KEY);
+            const parsed = raw ? JSON.parse(raw) : [];
+            return Array.isArray(parsed) ? parsed : [];
+          } catch (e) {
+            return [];
+          }
+        }
+
+        function saveQuotes(list) {
+          localStorage.setItem(QUOTES_STORAGE_KEY, JSON.stringify(list));
+        }
+
+        // ==================== REFRESH / HASH PERSISTENCE ====================
+        function getInitialViewFromHash() {
+          const hash = (window.location.hash || '').replace(/^#/, '').toLowerCase();
+          if (hash === 'gallery' || hash === 'admin') return hash;
+          return 'home';
+        }
+
+        function syncHashForView(targetView) {
+          const nextHash = targetView === 'home' ? '#top' : '#' + targetView;
+          if (window.location.hash !== nextHash) {
+            history.replaceState(null, '', nextHash);
+          }
+        }
+
+        // ==================== SINGLE-PAGE VIEW SWITCHER ====================
+        const views = {
+          home: document.getElementById('view-home'),
+          gallery: document.getElementById('view-gallery'),
+          admin: document.getElementById('view-admin')
+        };
+
+        function switchView(targetView, scrollSelector) {
+          Object.keys(views).forEach((key) => {
+            if (views[key]) {
+              views[key].classList.toggle('hidden', key !== targetView);
+            }
+          });
+          syncHashForView(targetView);
+
+          if (targetView === 'home') {
+            renderHomeLatestProjects();
+          } else if (targetView === 'gallery') {
+            populatePlaceFilter();
+            renderGalleryGrid();
+          } else if (targetView === 'admin') {
+            renderAdminQuotes();
+            renderAdminProjects();
+          }
+
+          if (scrollSelector) {
+            setTimeout(() => {
+              const el = document.querySelector(scrollSelector);
+              if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 60);
+          } else {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        }
+
+        document.querySelectorAll('.open-view-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const target = btn.getAttribute('data-open-view');
+            if (target && views[target]) {
+              switchView(target);
+            }
+          });
+        });
+
+        document.querySelectorAll('.nav-home-trigger').forEach((link) => {
+          link.addEventListener('click', (e) => {
+            const scrollSel = link.getAttribute('data-scroll') || link.getAttribute('href');
+            if (views.home && views.home.classList.contains('hidden')) {
+              e.preventDefault();
+              switchView('home', scrollSel && scrollSel.startsWith('#') ? scrollSel : null);
+            }
+          });
+        });
+
+        // ==================== 1. MOBILE NAVIGATION DRAWER ====================
+        const menuToggle = document.getElementById('mobile-menu-toggle');
+        const mobileDrawer = document.getElementById('mobile-nav-drawer');
+        const iconHamburger = document.getElementById('icon-hamburger');
+        const iconClose = document.getElementById('icon-close');
+
+        if (menuToggle && mobileDrawer && iconHamburger && iconClose) {
+          menuToggle.addEventListener('click', () => {
+            const willOpen = mobileDrawer.classList.contains('hidden');
+            mobileDrawer.classList.toggle('hidden', !willOpen);
+            menuToggle.setAttribute('aria-expanded', String(willOpen));
+            iconHamburger.classList.toggle('hidden', willOpen);
+            iconClose.classList.toggle('hidden', !willOpen);
+          });
+
+          mobileDrawer.querySelectorAll('.mobile-nav-item').forEach((item) => {
+            item.addEventListener('click', () => {
+              mobileDrawer.classList.add('hidden');
+              menuToggle.setAttribute('aria-expanded', 'false');
+              iconHamburger.classList.remove('hidden');
+              iconClose.classList.add('hidden');
+            });
+          });
+        }
+
+        // ==================== 2. SERVICE & REGION PRESETS ====================
+        document.querySelectorAll('.quote-jump-link').forEach((link) => {
+          link.addEventListener('click', () => {
+            const chosen = link.getAttribute('data-select-service');
+            if (!chosen) return;
+            document.querySelectorAll('.service-checkbox').forEach((cb) => {
+              cb.checked = cb.value === chosen;
+            });
+          });
+        });
+
+        document.querySelectorAll('.region-select-card').forEach((card) => {
+          card.addEventListener('click', () => {
+            const region = card.getAttribute('data-region');
+            const addressInput = document.getElementById('client-address');
+            const quoteSection = document.getElementById('free-quote');
+            if (addressInput && region) {
+              addressInput.value = region;
+            }
+            if (quoteSection) {
+              quoteSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            if (addressInput) {
+              setTimeout(() => addressInput.focus(), 450);
+            }
+          });
+        });
+
+        // ==================== 3. LATEST 3 PROJECTS ON HOMEPAGE ====================
+        const homeLatestGrid = document.getElementById('home-latest-projects-grid');
+
+        function renderProjectCardHTML(proj) {
+          const imgs = Array.isArray(proj.images) && proj.images.length ? proj.images : ['melbourne.jpg'];
+          const cover = imgs[0];
+          const countBadge = imgs.length > 1
+            ? `<span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg bg-obsidian-950/85 text-white text-[11px] font-bold">${imgs.length} Photos • Click to Browse</span>`
+            : `<span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg bg-obsidian-950/85 text-white text-[11px] font-bold">Click to View</span>`;
+
+          return `
+            <article data-proj-id="${proj.id}" class="gallery-project-card cursor-pointer group bg-white rounded-2xl border border-stone-200 hover:border-timber-500 overflow-hidden shadow-sm hover:shadow-xl transition-all flex flex-col">
+              <div class="relative h-60 bg-obsidian-950 overflow-hidden">
+                <img src="${cover}" alt="${proj.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/75 via-transparent to-black/20"></div>
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-obsidian-950/85 text-amber-400 text-xs font-bold uppercase tracking-wider">${proj.category}</span>
+                ${countBadge}
+              </div>
+              <div class="p-6 flex-1 flex flex-col justify-between">
+                <div>
+                  <h3 class="text-xl font-extrabold text-zinc-900 group-hover:text-timber-700 transition-colors">${proj.title}</h3>
+                  <p class="text-sm text-zinc-600 mt-2 leading-relaxed line-clamp-3">${proj.description}</p>
+                </div>
+                <div class="mt-5 pt-4 border-t border-stone-100 flex items-center justify-between text-xs font-bold">
+                  <span class="text-zinc-500">${proj.place}</span>
+                  <span class="text-timber-800">Open Photos (${imgs.length}) →</span>
+                </div>
+              </div>
+            </article>
+          `;
+        }
+
+        function bindProjectCardClicks(containerEl) {
+          if (!containerEl) return;
+          containerEl.querySelectorAll('.gallery-project-card').forEach((card) => {
+            card.addEventListener('click', () => {
+              const id = card.getAttribute('data-proj-id');
+              const project = getProjects().find((item) => item.id === id);
+              if (project) openProjectLightbox(project);
+            });
+          });
+        }
+
+        function renderHomeLatestProjects() {
+          if (!homeLatestGrid) return;
+          const latestThree = getProjects().slice(0, 3);
+          homeLatestGrid.innerHTML = latestThree.map(renderProjectCardHTML).join('');
+          bindProjectCardClicks(homeLatestGrid);
+        }
+
+        // ==================== 4. FULL GALLERY VIEW & MULTI-PHOTO LIGHTBOX ====================
+        let activeGalleryCategory = 'All';
+        let activeGalleryPlace = 'All';
+
+        const categoryBtns = document.querySelectorAll('.gallery-cat-btn');
+        const placeFilterSelect = document.getElementById('gallery-place-filter');
+        const galleryGridEl = document.getElementById('gallery-projects-grid');
+
+        categoryBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeGalleryCategory = btn.getAttribute('data-cat') || 'All';
+            categoryBtns.forEach((b) => {
+              const isSelected = b === btn;
+              b.className = isSelected
+                ? 'gallery-cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-obsidian-950 text-amber-400 transition-colors'
+                : 'gallery-cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-stone-200 text-zinc-700 hover:border-timber-500 transition-colors';
+            });
+            renderGalleryGrid();
+          });
+        });
+
+        if (placeFilterSelect) {
+          placeFilterSelect.addEventListener('change', () => {
+            activeGalleryPlace = placeFilterSelect.value;
+            renderGalleryGrid();
+          });
+        }
+
+        function populatePlaceFilter() {
+          if (!placeFilterSelect) return;
+          const projects = getProjects();
+          const places = Array.from(new Set(projects.map((p) => p.place).filter(Boolean)));
+          const current = placeFilterSelect.value;
+          placeFilterSelect.innerHTML = '<option value="All">All Locations</option>' +
+            places.map((pl) => `<option value="${pl.replace(/"/g, '&quot;')}">${pl}</option>`).join('');
+          if (places.includes(current)) {
+            placeFilterSelect.value = current;
+          } else {
+            activeGalleryPlace = 'All';
+          }
+        }
+
+        function renderGalleryGrid() {
+          if (!galleryGridEl) return;
+          const projects = getProjects();
+          const filtered = projects.filter((p) => {
+            const catMatch =
+              activeGalleryCategory === 'All' ||
+              p.category === activeGalleryCategory ||
+              (p.category === 'Both Painting & Carpentry' &&
+                (activeGalleryCategory === 'Carpentry' || activeGalleryCategory === 'Painting'));
+            const placeMatch = activeGalleryPlace === 'All' || p.place === activeGalleryPlace;
+            return catMatch && placeMatch;
+          });
+
+          if (!filtered.length) {
+            galleryGridEl.innerHTML = `
+              <div class="col-span-full rounded-2xl bg-white border border-stone-200 p-10 text-center">
+                <p class="text-base font-bold text-zinc-800">No projects match this filter yet.</p>
+                <p class="text-xs text-zinc-500 mt-1">Try selecting "All Projects" or "All Locations".</p>
+              </div>
+            `;
+            return;
+          }
+
+          galleryGridEl.innerHTML = filtered.map(renderProjectCardHTML).join('');
+          bindProjectCardClicks(galleryGridEl);
+        }
+
+        // Lightbox Carousel State
+        const lightboxEl = document.getElementById('project-lightbox');
+        const lbMainImg = document.getElementById('lb-main-image');
+        const lbTitle = document.getElementById('lb-title');
+        const lbCategory = document.getElementById('lb-category');
+        const lbPlace = document.getElementById('lb-place');
+        const lbDesc = document.getElementById('lb-description');
+        const lbCounter = document.getElementById('lb-counter');
+        const lbThumbs = document.getElementById('lb-thumbnails');
+        const lbPrevBtn = document.getElementById('lb-prev-btn');
+        const lbNextBtn = document.getElementById('lb-next-btn');
+        const lbCloseBtn = document.getElementById('lb-close-btn');
+
+        let currentLbProject = null;
+        let currentLbIndex = 0;
+
+        function updateLightboxSlide() {
+          if (!currentLbProject) return;
+          const imgs = currentLbProject.images && currentLbProject.images.length ? currentLbProject.images : ['melbourne.jpg'];
+          if (currentLbIndex < 0) currentLbIndex = imgs.length - 1;
+          if (currentLbIndex >= imgs.length) currentLbIndex = 0;
+
+          if (lbMainImg) lbMainImg.src = imgs[currentLbIndex];
+          if (lbCounter) lbCounter.textContent = `${currentLbIndex + 1} / ${imgs.length}`;
+
+          const showArrows = imgs.length > 1;
+          if (lbPrevBtn) lbPrevBtn.classList.toggle('hidden', !showArrows);
+          if (lbNextBtn) lbNextBtn.classList.toggle('hidden', !showArrows);
+
+          if (lbThumbs) {
+            lbThumbs.innerHTML = imgs.map((src, idx) => `
+              <button type="button" data-thumb-idx="${idx}" class="lb-thumb-btn shrink-0 w-16 h-12 rounded-lg overflow-hidden border-2 ${idx === currentLbIndex ? 'border-timber-500 opacity-100' : 'border-transparent opacity-55 hover:opacity-90'} transition-all">
+                <img src="${src}" alt="Thumbnail ${idx + 1}" class="w-full h-full object-cover" />
+              </button>
+            `).join('');
+
+            lbThumbs.querySelectorAll('.lb-thumb-btn').forEach((tBtn) => {
+              tBtn.addEventListener('click', () => {
+                currentLbIndex = Number(tBtn.getAttribute('data-thumb-idx'));
+                updateLightboxSlide();
+              });
+            });
+          }
+        }
+
+        function openProjectLightbox(project) {
+          currentLbProject = project;
+          currentLbIndex = 0;
+          if (lbTitle) lbTitle.textContent = project.title;
+          if (lbCategory) lbCategory.textContent = project.category;
+          if (lbPlace) lbPlace.textContent = project.place;
+          if (lbDesc) lbDesc.textContent = project.description;
+          updateLightboxSlide();
+          if (lightboxEl) lightboxEl.classList.remove('hidden');
+        }
+
+        function closeProjectLightbox() {
+          if (lightboxEl) lightboxEl.classList.add('hidden');
+          currentLbProject = null;
+        }
+
+        if (lbPrevBtn) lbPrevBtn.addEventListener('click', () => { currentLbIndex--; updateLightboxSlide(); });
+        if (lbNextBtn) lbNextBtn.addEventListener('click', () => { currentLbIndex++; updateLightboxSlide(); });
+        if (lbCloseBtn) lbCloseBtn.addEventListener('click', closeProjectLightbox);
+        if (lightboxEl) {
+          lightboxEl.addEventListener('click', (e) => {
+            if (e.target === lightboxEl) closeProjectLightbox();
+          });
+        }
+
+        document.addEventListener('keydown', (e) => {
+          if (!lightboxEl || lightboxEl.classList.contains('hidden')) return;
+          if (e.key === 'Escape') closeProjectLightbox();
+          if (e.key === 'ArrowLeft') { currentLbIndex--; updateLightboxSlide(); }
+          if (e.key === 'ArrowRight') { currentLbIndex++; updateLightboxSlide(); }
+        });
+
+
+
+
+
+
+    
+       // ==================== 5. QUOTE FORM + SAVE TO ADMIN ====================
+        const quoteForm = document.getElementById('quote-request-form');
+        const confirmationPanel = document.getElementById('quote-confirmation-panel');
+        const summaryContent = document.getElementById('quote-summary-content');
+        const mailtoLink = document.getElementById('quote-mailto-link');
+        const copyQuoteBtn = document.getElementById('copy-quote-btn');
+        const resetQuoteBtn = document.getElementById('reset-quote-btn');
+        const serviceCheckboxError = document.getElementById('service-checkbox-error');
+        let latestSummaryText = '';
+
+        function toggleFieldValidation(inputEl, isValid) {
+          if (!inputEl) return;
+          const errorLabel = inputEl.parentElement ? inputEl.parentElement.querySelector('.field-error') : null;
+          inputEl.classList.toggle('border-red-500', !isValid);
+          inputEl.classList.toggle('bg-red-50/40', !isValid);
+          if (errorLabel) errorLabel.classList.toggle('hidden', isValid);
+        }
+
+        if (quoteForm) {
+          quoteForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const nameEl = document.getElementById('client-name');
+            const phoneEl = document.getElementById('client-phone');
+            const emailEl = document.getElementById('client-email');
+            const addressEl = document.getElementById('client-address');
+            const descEl = document.getElementById('project-description');
+            const checkedTypeEl = quoteForm.querySelector('input[name="clientType"]:checked');
+            const checkedServices = Array.from(quoteForm.querySelectorAll('.service-checkbox:checked')).map((cb) => cb.value);
+
+            const nameVal = (nameEl?.value || '').trim();
+            const phoneVal = (phoneEl?.value || '').trim();
+            const emailVal = (emailEl?.value || '').trim();
+            const addressVal = (addressEl?.value || '').trim();
+            const descVal = (descEl?.value || '').trim();
+            const clientTypeVal = checkedTypeEl ? checkedTypeEl.value : 'Homeowner';
+
+            const validName = nameVal.length >= 2;
+            const validPhone = phoneVal.replace(/[^0-9]/g, '').length >= 8;
+            const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
+            const validAddress = addressVal.length >= 3;
+            const validServices = checkedServices.length > 0;
+            const validDesc = descVal.length >= 5;
+
+            toggleFieldValidation(nameEl, validName);
+            toggleFieldValidation(phoneEl, validPhone);
+            toggleFieldValidation(emailEl, validEmail);
+            toggleFieldValidation(addressEl, validAddress);
+            toggleFieldValidation(descEl, validDesc);
+            if (serviceCheckboxError) serviceCheckboxError.classList.toggle('hidden', validServices);
+
+            if (!validName || !validPhone || !validEmail || !validAddress || !validServices || !validDesc) {
+              return;
+            }
+
+            const servicesText = checkedServices.join(', ');
+
+            const existingQuotes = getQuotes();
+            existingQuotes.unshift({
+              id: 'q-' + Date.now(),
+              createdAt: new Date().toLocaleString('en-AU'),
+              clientType: clientTypeVal,
+              name: nameVal,
+              phone: phoneVal,
+              email: emailVal,
+              address: addressVal,
+              services: servicesText,
+              description: descVal
+            });
+            saveQuotes(existingQuotes);
+
+            if (summaryContent) {
+              summaryContent.innerHTML = `
+                <p><strong class="text-zinc-900">Client Type:</strong> ${clientTypeVal}</p>
+                <p><strong class="text-zinc-900">Name:</strong> ${nameVal}</p>
+                <p><strong class="text-zinc-900">Contact Number:</strong> ${phoneVal}</p>
+                <p><strong class="text-zinc-900">Email:</strong> ${emailVal}</p>
+                <p><strong class="text-zinc-900">Suburb / Region:</strong> ${addressVal}</p>
+                <p><strong class="text-zinc-900">Services Needed:</strong> ${servicesText}</p>
+                <p><strong class="text-zinc-900">Project Details:</strong> ${descVal}</p>
+              `;
+            }
+
+            latestSummaryText = [
+              'FREE QUOTE REQUEST — MATRIX CARPENTRY PTY LTD (www.matrixcarpentry.com)',
+              `Client Type: ${clientTypeVal}`,
+              `Name: ${nameVal}`,
+              `Contact Number: ${phoneVal}`,
+              `Email: ${emailVal}`,
+              `Suburb / Region: ${addressVal}`,
+              `Services Needed: ${servicesText}`,
+              `Project Details: ${descVal}`
+            ].join('\n');
+
+            if (mailtoLink) {
+              const mailSubject = encodeURIComponent(`Free Quote Request (${servicesText}) - ${nameVal} [${addressVal}]`);
+              const mailBody = encodeURIComponent(latestSummaryText);
+              mailtoLink.href = `mailto:info@matrixcarpentry.com?subject=${mailSubject}&body=${mailBody}`;
+            }
+
+            if (confirmationPanel) {
+              confirmationPanel.classList.remove('hidden');
+              confirmationPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+          });
+        }
+
+        if (copyQuoteBtn) {
+          copyQuoteBtn.addEventListener('click', () => {
+            if (!latestSummaryText) return;
+            const textarea = document.createElement('textarea');
+            textarea.value = latestSummaryText;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+
+            const originalLabel = copyQuoteBtn.textContent;
+            copyQuoteBtn.textContent = 'Copied!';
+            setTimeout(() => { copyQuoteBtn.textContent = originalLabel; }, 2000);
+          });
+        }
+
+        if (resetQuoteBtn && quoteForm) {
+          resetQuoteBtn.addEventListener('click', () => {
+            quoteForm.reset();
+            if (confirmationPanel) confirmationPanel.classList.add('hidden');
+          });
+        }
+        // ==================== 6. ADMIN PORTAL LOGIC ====================
+        const adminLoginBox = document.getElementById('admin-login-box');
+        const adminDashboard = document.getElementById('admin-dashboard');
+        const adminLoginForm = document.getElementById('admin-login-form');
+        const adminPassInput = document.getElementById('admin-password-input');
+        const adminLoginError = document.getElementById('admin-login-error');
+        const adminLogoutBtn = document.getElementById('admin-logout-btn');
+
+        function setAdminState(unlocked) {
+          if (adminLoginBox) adminLoginBox.classList.toggle('hidden', unlocked);
+          if (adminDashboard) adminDashboard.classList.toggle('hidden', !unlocked);
+          if (adminLogoutBtn) adminLogoutBtn.classList.toggle('hidden', !unlocked);
+          if (unlocked) {
+            renderAdminQuotes();
+            renderAdminProjects();
+          }
+        }
+
+        if (adminLoginForm) {
+          adminLoginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const val = (adminPassInput?.value || '').trim();
+            if (val === ADMIN_PASSCODE) {
+              if (adminLoginError) adminLoginError.classList.add('hidden');
+              if (adminPassInput) adminPassInput.value = '';
+              setAdminState(true);
+            } else {
+              if (adminLoginError) adminLoginError.classList.remove('hidden');
+            }
+          });
+        }
+
+        if (adminLogoutBtn) {
+          adminLogoutBtn.addEventListener('click', () => setAdminState(false));
+        }
+
+        const adminTabBtns = document.querySelectorAll('.admin-tab-btn');
+        const adminPanelQuotes = document.getElementById('admin-panel-quotes');
+        const adminPanelGallery = document.getElementById('admin-panel-gallery-mgr');
+
+        adminTabBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const tab = btn.getAttribute('data-admin-tab');
+            adminTabBtns.forEach((b) => {
+              const active = b === btn;
+              b.className = active
+                ? 'admin-tab-btn px-5 py-2.5 rounded-xl bg-obsidian-950 text-amber-400 text-xs sm:text-sm font-extrabold transition-colors'
+                : 'admin-tab-btn px-5 py-2.5 rounded-xl bg-white border border-stone-300 text-zinc-800 text-xs sm:text-sm font-bold hover:border-timber-500 transition-colors';
+            });
+            if (adminPanelQuotes) adminPanelQuotes.classList.toggle('hidden', tab !== 'quotes');
+            if (adminPanelGallery) adminPanelGallery.classList.toggle('hidden', tab !== 'gallery-mgr');
+          });
+        });
+
+       function renderAdminQuotes() {
+          const quotes = getQuotes();
+          const countEl = document.getElementById('admin-quote-count');
+          const listEl = document.getElementById('admin-quotes-list');
+          if (countEl) countEl.textContent = String(quotes.length);
+          if (!listEl) return;
+
+          if (!quotes.length) {
+            listEl.innerHTML = `
+              <div class="col-span-full bg-white rounded-2xl border border-stone-200 p-8 text-center text-sm text-zinc-500">
+                No quote requests submitted on this browser yet.
+              </div>
+            `;
+            return;
+          }
+
+          listEl.innerHTML = quotes.map((q) => {
+            const cleanPhone = String(q.phone || '').replace(/[^+\d]/g, '');
+            return `
+              <div class="bg-white rounded-2xl border border-stone-200 p-6 shadow-sm flex flex-col justify-between space-y-4">
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-2.5 py-1 rounded-lg bg-obsidian-950 text-amber-400 text-xs font-bold">${q.clientType}</span>
+                    <span class="text-xs text-zinc-400">${q.createdAt || ''}</span>
+                  </div>
+                  <h3 class="text-lg font-extrabold text-zinc-900">${q.name}</h3>
+                  <p class="text-xs font-semibold text-timber-800">
+                    ${q.phone ? `<a href="tel:${cleanPhone}" class="hover:underline">${q.phone}</a> • ` : ''}${q.email} • ${q.address}
+                  </p>
+                  <p class="text-xs font-bold text-zinc-700">Services: ${q.services}</p>
+                  <p class="text-sm text-zinc-600 bg-stone-50 p-3 rounded-xl border border-stone-100">${q.description}</p>
+                </div>
+                <div class="pt-3 border-t border-stone-100 flex items-center justify-between">
+                  <div class="flex items-center gap-3">
+                    ${q.phone ? `<a href="tel:${cleanPhone}" class="text-xs font-bold text-zinc-800 hover:underline">Call Client</a>` : ''}
+                    <a href="mailto:${q.email}?subject=Re:%20Quote%20Request%20-%20Matrix%20Carpentry%20Pty%20Ltd" class="text-xs font-bold text-timber-800 hover:underline">Reply via Email →</a>
+                  </div>
+                  <button type="button" data-del-quote="${q.id}" class="del-quote-btn text-xs font-bold text-red-600 hover:underline">Delete</button>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          listEl.querySelectorAll('.del-quote-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const id = btn.getAttribute('data-del-quote');
+              saveQuotes(getQuotes().filter((item) => item.id !== id));
+              renderAdminQuotes();
+            });
+          });
+        }
+
+        function fileToCompressedDataURL(file) {
+          return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+              const img = new Image();
+              img.onload = () => {
+                const canvas = document.createElement('canvas');
+                const maxW = 1100;
+                const scale = img.width > maxW ? maxW / img.width : 1;
+                canvas.width = Math.round(img.width * scale);
+                canvas.height = Math.round(img.height * scale);
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                resolve(canvas.toDataURL('image/jpeg', 0.8));
+              };
+              img.onerror = reject;
+              img.src = ev.target.result;
+            };
+            reader.onerror = reject;
+            reader.readAsDataURL(file);
+          });
+        }
+
+        const addProjectForm = document.getElementById('admin-add-project-form');
+        const uploadStatusEl = document.getElementById('adm-upload-status');
+
+        if (addProjectForm) {
+          addProjectForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const title = document.getElementById('adm-proj-title').value.trim();
+            const place = document.getElementById('adm-proj-place').value.trim();
+            const category = document.getElementById('adm-proj-category').value;
+            const description = document.getElementById('adm-proj-desc').value.trim();
+            const files = Array.from(document.getElementById('adm-proj-photos').files || []);
+
+            if (!title || !place || !description || !files.length) return;
+
+            if (uploadStatusEl) uploadStatusEl.textContent = 'Processing photos...';
+
+            try {
+              const dataUrls = await Promise.all(files.map(fileToCompressedDataURL));
+              const projects = getProjects();
+              projects.unshift({
+                id: 'proj-' + Date.now(),
+                title,
+                place,
+                category,
+                images: dataUrls,
+                description
+              });
+              saveProjects(projects);
+              addProjectForm.reset();
+              document.getElementById('adm-proj-place').value = 'Melbourne, VIC';
+              if (uploadStatusEl) {
+                uploadStatusEl.textContent = `Published "${title}" with ${dataUrls.length} photo(s)!`;
+                setTimeout(() => { uploadStatusEl.textContent = ''; }, 3500);
+              }
+              renderAdminProjects();
+            } catch (err) {
+              if (uploadStatusEl) uploadStatusEl.textContent = 'Could not save photos (browser storage limit reached). Try smaller/fewer images.';
+            }
+          });
+        }
+
+        function renderAdminProjects() {
+          const projects = getProjects();
+          const countEl = document.getElementById('admin-project-count');
+          const listEl = document.getElementById('admin-projects-list');
+          if (countEl) countEl.textContent = String(projects.length);
+          if (!listEl) return;
+
+          listEl.innerHTML = projects.map((p) => {
+            const imgs = Array.isArray(p.images) && p.images.length ? p.images : ['melbourne.jpg'];
+            return `
+              <div class="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm flex flex-col justify-between">
+                <div>
+                  <div class="relative h-44 bg-obsidian-950">
+                    <img src="${imgs[0]}" alt="${p.title}" class="w-full h-full object-cover" />
+                    <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-obsidian-950/85 text-amber-400 text-[11px] font-bold">${p.category}</span>
+                    <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded bg-obsidian-950/85 text-white text-[11px] font-bold">${imgs.length} photo(s)</span>
+                  </div>
+                  <div class="p-5">
+                    <h4 class="font-extrabold text-zinc-900">${p.title}</h4>
+                    <p class="text-xs font-semibold text-zinc-500 mt-0.5">${p.place}</p>
+                    <p class="text-xs text-zinc-600 mt-2 line-clamp-3">${p.description}</p>
+                  </div>
+                </div>
+                <div class="px-5 py-3 bg-stone-50 border-t border-stone-200 flex items-center justify-between">
+                  <button type="button" data-preview-proj="${p.id}" class="adm-preview-btn text-xs font-bold text-timber-800 hover:underline">Preview Photos</button>
+                  <button type="button" data-del-proj="${p.id}" class="adm-del-proj-btn px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition-colors">Delete Project</button>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          listEl.querySelectorAll('.adm-preview-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const proj = getProjects().find((x) => x.id === btn.getAttribute('data-preview-proj'));
+              if (proj) openProjectLightbox(proj);
+            });
+          });
+
+          listEl.querySelectorAll('.adm-del-proj-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const id = btn.getAttribute('data-del-proj');
+              saveProjects(getProjects().filter((x) => x.id !== id));
+              renderAdminProjects();
+            });
+          });
+        }
+
+        // Initial render honoring URL hash (#gallery or #admin) across refreshes
+        const initialView = getInitialViewFromHash();
+        if (initialView !== 'home') {
+          switchView(initialView);
+        } else {
+          renderHomeLatestProjects();
+        }
+      } catch (err) {
+        console.error('Matrix Carpentry Pty Ltd script error:', err);
+      }
+    })();
+  </script>
+
+</body>
+</html>
