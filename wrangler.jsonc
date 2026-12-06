@@ -1,0 +1,15 @@
+{
+  "name": "matrix-carpentry",
+  "main": "worker.js",
+  "compatibility_date": "2025-05-01",
+  "assets": {
+    "directory": "./"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "matrix-carpentry-db",
+      "database_id": "YOUR_D1_DATABASE_ID"
+    }
+  ]
+}
