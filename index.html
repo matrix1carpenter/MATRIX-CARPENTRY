@@ -1056,7 +1056,6 @@
     </div>
   </footer>
 
-  
   <!-- Interactive JavaScript -->
   <script>
     (function () {
@@ -1129,6 +1128,38 @@
 
         function saveQuotes(list) {
           localStorage.setItem(QUOTES_STORAGE_KEY, JSON.stringify(list));
+        }
+
+        // ==================== CLOUDFLARE D1 QUOTE API HELPERS ====================
+        async function fetchQuotes() {
+          try {
+            const res = await fetch('/api/quotes');
+            if (!res.ok) throw new Error('Failed to load quotes');
+            const data = await res.json();
+            const quotes = Array.isArray(data.quotes) ? data.quotes : [];
+            saveQuotes(quotes);
+            return quotes;
+          } catch (_) {
+            return getQuotes();
+          }
+        }
+
+        async function createQuoteOnServer(newQuote) {
+          const res = await fetch('/api/quotes', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(newQuote)
+          });
+          if (!res.ok) throw new Error('Failed to save quote');
+          const data = await res.json();
+          return data.quote || newQuote;
+        }
+
+        async function deleteQuoteOnServer(id) {
+          const res = await fetch(`/api/quotes?id=${encodeURIComponent(id)}`, {
+            method: 'DELETE'
+          });
+          if (!res.ok) throw new Error('Failed to delete quote');
         }
 
         // ==================== REFRESH / HASH PERSISTENCE ====================
@@ -1448,9 +1479,7 @@
           if (e.key === 'ArrowRight') { currentLbIndex++; updateLightboxSlide(); }
         });
 
-
-
-// ==================== 5. QUOTE FORM + SAVE TO ADMIN ====================
+        // ==================== 5. QUOTE FORM + SAVE TO D1 / ADMIN ====================
         const quoteForm = document.getElementById('quote-request-form');
         const confirmationPanel = document.getElementById('quote-confirmation-panel');
         const summaryContent = document.getElementById('quote-summary-content');
@@ -1468,7 +1497,7 @@
         }
 
         if (quoteForm) {
-          quoteForm.addEventListener('submit', (e) => {
+          quoteForm.addEventListener('submit', async (e) => {
             e.preventDefault();
 
             const nameEl = document.getElementById('client-name');
@@ -1505,9 +1534,7 @@
             }
 
             const servicesText = checkedServices.join(', ');
-
-            const existingQuotes = getQuotes();
-            existingQuotes.unshift({
+            const quotePayload = {
               id: 'q-' + Date.now(),
               createdAt: new Date().toLocaleString('en-AU'),
               clientType: clientTypeVal,
@@ -1517,10 +1544,18 @@
               address: addressVal,
               services: servicesText,
               description: descVal
-            });
-            saveQuotes(existingQuotes);
+            };
+
+            try {
+              await createQuoteOnServer(quotePayload);
+            } catch (_) {
+              const existingQuotes = getQuotes();
+              existingQuotes.unshift(quotePayload);
+              saveQuotes(existingQuotes);
+            }
+
             if (typeof renderAdminQuotes === 'function') {
-              renderAdminQuotes();
+              await renderAdminQuotes();
             }
 
             if (summaryContent) {
@@ -1577,9 +1612,6 @@
           });
         }
 
-
-    
-      
         // ==================== 6. ADMIN PORTAL LOGIC ====================
         const adminLoginBox = document.getElementById('admin-login-box');
         const adminDashboard = document.getElementById('admin-dashboard');
@@ -1634,127 +1666,126 @@
           });
         });
 
-        
-              async function renderAdminQuotes() {
-                const quotes = await fetchQuotes();
-                const countEl = document.getElementById('admin-quote-count');
-                const listEl = document.getElementById('admin-quotes-list');
-                if (countEl) countEl.textContent = String(quotes.length);
-                if (!listEl) return;
-              
-                if (!quotes.length) {
-                  listEl.innerHTML = `
-                    <div class="col-span-full bg-white rounded-2xl border border-stone-200 p-8 text-center text-sm text-zinc-500">
-                      No quote requests found yet.
-                    </div>
-                  `;
-                  return;
-                }
-              
-                listEl.innerHTML = quotes.map((q) => {
-                  const cleanPhone = String(q.phone || '').replace(/[^+\d]/g, '');
-                  return `
-                    <div class="bg-white rounded-2xl border border-stone-200 p-6 shadow-sm flex flex-col justify-between space-y-4">
-                      <div class="space-y-2">
-                        <div class="flex items-center justify-between gap-2">
-                          <span class="px-2.5 py-1 rounded-lg bg-obsidian-950 text-amber-400 text-xs font-bold">${q.clientType}</span>
-                          <span class="text-xs text-zinc-400">${q.createdAt || ''}</span>
-                        </div>
-                        <h3 class="text-lg font-extrabold text-zinc-900">${q.name}</h3>
-                        <p class="text-xs font-semibold text-timber-800">
-                          ${q.phone ? `<a href="tel:${cleanPhone}" class="hover:underline">${q.phone}</a> • ` : ''}${q.email} • ${q.address}
-                        </p>
-                        <p class="text-xs font-bold text-zinc-700">Services: ${q.services}</p>
-                        <p class="text-sm text-zinc-600 bg-stone-50 p-3 rounded-xl border border-stone-100">${q.description}</p>
-                      </div>
-                      <div class="pt-3 border-t border-stone-100 flex items-center justify-between">
-                        <div class="flex items-center gap-3">
-                          ${q.phone ? `<a href="tel:${cleanPhone}" class="text-xs font-bold text-zinc-800 hover:underline">Call Client</a>` : ''}
-                          <a href="mailto:${q.email}?subject=Re:%20Quote%20Request%20-%20Matrix%20Carpentry%20Pty%20Ltd" class="text-xs font-bold text-timber-800 hover:underline">Reply via Email →</a>
-                        </div>
-                        <button type="button" data-del-quote="${q.id}" class="del-quote-btn text-xs font-bold text-red-600 hover:underline">Delete</button>
-                      </div>
-                    </div>
-                  `;
-                }).join('');
-              
-                listEl.querySelectorAll('.del-quote-btn').forEach((btn) => {
-                  btn.addEventListener('click', async () => {
-                    const id = btn.getAttribute('data-del-quote');
-                    try {
-                      await deleteQuoteOnServer(id);
-                    } catch (_) {
-                      saveQuotes(getQuotes().filter((item) => item.id !== id));
-                    }
-                    await renderAdminQuotes();
-                  });
-                });
+        async function renderAdminQuotes() {
+          const quotes = await fetchQuotes();
+          const countEl = document.getElementById('admin-quote-count');
+          const listEl = document.getElementById('admin-quotes-list');
+          if (countEl) countEl.textContent = String(quotes.length);
+          if (!listEl) return;
+
+          if (!quotes.length) {
+            listEl.innerHTML = `
+              <div class="col-span-full bg-white rounded-2xl border border-stone-200 p-8 text-center text-sm text-zinc-500">
+                No quote requests found yet.
+              </div>
+            `;
+            return;
+          }
+
+          listEl.innerHTML = quotes.map((q) => {
+            const cleanPhone = String(q.phone || '').replace(/[^+\d]/g, '');
+            return `
+              <div class="bg-white rounded-2xl border border-stone-200 p-6 shadow-sm flex flex-col justify-between space-y-4">
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-2.5 py-1 rounded-lg bg-obsidian-950 text-amber-400 text-xs font-bold">${q.clientType}</span>
+                    <span class="text-xs text-zinc-400">${q.createdAt || ''}</span>
+                  </div>
+                  <h3 class="text-lg font-extrabold text-zinc-900">${q.name}</h3>
+                  <p class="text-xs font-semibold text-timber-800">
+                    ${q.phone ? `<a href="tel:${cleanPhone}" class="hover:underline">${q.phone}</a> • ` : ''}${q.email} • ${q.address}
+                  </p>
+                  <p class="text-xs font-bold text-zinc-700">Services: ${q.services}</p>
+                  <p class="text-sm text-zinc-600 bg-stone-50 p-3 rounded-xl border border-stone-100">${q.description}</p>
+                </div>
+                <div class="pt-3 border-t border-stone-100 flex items-center justify-between">
+                  <div class="flex items-center gap-3">
+                    ${q.phone ? `<a href="tel:${cleanPhone}" class="text-xs font-bold text-zinc-800 hover:underline">Call Client</a>` : ''}
+                    <a href="mailto:${q.email}?subject=Re:%20Quote%20Request%20-%20Matrix%20Carpentry%20Pty%20Ltd" class="text-xs font-bold text-timber-800 hover:underline">Reply via Email →</a>
+                  </div>
+                  <button type="button" data-del-quote="${q.id}" class="del-quote-btn text-xs font-bold text-red-600 hover:underline">Delete</button>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          listEl.querySelectorAll('.del-quote-btn').forEach((btn) => {
+            btn.addEventListener('click', async () => {
+              const id = btn.getAttribute('data-del-quote');
+              try {
+                await deleteQuoteOnServer(id);
+              } catch (_) {
+                saveQuotes(getQuotes().filter((item) => item.id !== id));
               }
-              
-              function fileToCompressedDataURL(file) {
-                return new Promise((resolve, reject) => {
-                  const reader = new FileReader();
-                  reader.onload = (ev) => {
-                    const img = new Image();
-                    img.onload = () => {
-                      const canvas = document.createElement('canvas');
-                      const maxW = 1100;
-                      const scale = img.width > maxW ? maxW / img.width : 1;
-                      canvas.width = Math.round(img.width * scale);
-                      canvas.height = Math.round(img.height * scale);
-                      const ctx = canvas.getContext('2d');
-                      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                      resolve(canvas.toDataURL('image/jpeg', 0.8));
-                    };
-                    img.onerror = reject;
-                    img.src = ev.target.result;
-                  };
-                  reader.onerror = reject;
-                  reader.readAsDataURL(file);
-                });
+              await renderAdminQuotes();
+            });
+          });
+        }
+
+        function fileToCompressedDataURL(file) {
+          return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+              const img = new Image();
+              img.onload = () => {
+                const canvas = document.createElement('canvas');
+                const maxW = 1100;
+                const scale = img.width > maxW ? maxW / img.width : 1;
+                canvas.width = Math.round(img.width * scale);
+                canvas.height = Math.round(img.height * scale);
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                resolve(canvas.toDataURL('image/jpeg', 0.8));
+              };
+              img.onerror = reject;
+              img.src = ev.target.result;
+            };
+            reader.onerror = reject;
+            reader.readAsDataURL(file);
+          });
+        }
+
+        const addProjectForm = document.getElementById('admin-add-project-form');
+        const uploadStatusEl = document.getElementById('adm-upload-status');
+
+        if (addProjectForm) {
+          addProjectForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const title = document.getElementById('adm-proj-title').value.trim();
+            const place = document.getElementById('adm-proj-place').value.trim();
+            const category = document.getElementById('adm-proj-category').value;
+            const description = document.getElementById('adm-proj-desc').value.trim();
+            const files = Array.from(document.getElementById('adm-proj-photos').files || []);
+
+            if (!title || !place || !description || !files.length) return;
+
+            if (uploadStatusEl) uploadStatusEl.textContent = 'Processing photos...';
+
+            try {
+              const dataUrls = await Promise.all(files.map(fileToCompressedDataURL));
+              const projects = getProjects();
+              projects.unshift({
+                id: 'proj-' + Date.now(),
+                title,
+                place,
+                category,
+                images: dataUrls,
+                description
+              });
+              saveProjects(projects);
+              addProjectForm.reset();
+              document.getElementById('adm-proj-place').value = 'Melbourne, VIC';
+              if (uploadStatusEl) {
+                uploadStatusEl.textContent = `Published "${title}" with ${dataUrls.length} photo(s)!`;
+                setTimeout(() => { uploadStatusEl.textContent = ''; }, 3500);
               }
-              
-              const addProjectForm = document.getElementById('admin-add-project-form');
-              const uploadStatusEl = document.getElementById('adm-upload-status');
-              
-              if (addProjectForm) {
-                addProjectForm.addEventListener('submit', async (e) => {
-                  e.preventDefault();
-                  const title = document.getElementById('adm-proj-title').value.trim();
-                  const place = document.getElementById('adm-proj-place').value.trim();
-                  const category = document.getElementById('adm-proj-category').value;
-                  const description = document.getElementById('adm-proj-desc').value.trim();
-                  const files = Array.from(document.getElementById('adm-proj-photos').files || []);
-              
-                  if (!title || !place || !description || !files.length) return;
-              
-                  if (uploadStatusEl) uploadStatusEl.textContent = 'Processing photos...';
-              
-                  try {
-                    const dataUrls = await Promise.all(files.map(fileToCompressedDataURL));
-                    const projects = getProjects();
-                    projects.unshift({
-                      id: 'proj-' + Date.now(),
-                      title,
-                      place,
-                      category,
-                      images: dataUrls,
-                      description
-                    });
-                    saveProjects(projects);
-                    addProjectForm.reset();
-                    document.getElementById('adm-proj-place').value = 'Melbourne, VIC';
-                    if (uploadStatusEl) {
-                      uploadStatusEl.textContent = `Published "${title}" with ${dataUrls.length} photo(s)!`;
-                      setTimeout(() => { uploadStatusEl.textContent = ''; }, 3500);
-                    }
-                    renderAdminProjects();
-                  } catch (err) {
-                    if (uploadStatusEl) uploadStatusEl.textContent = 'Could not save photos (browser storage limit reached). Try smaller/fewer images.';
-                  }
-                });
-              }
-   
+              renderAdminProjects();
+            } catch (err) {
+              if (uploadStatusEl) uploadStatusEl.textContent = 'Could not save photos (browser storage limit reached). Try smaller/fewer images.';
+            }
+          });
+        }
+
         function renderAdminProjects() {
           const projects = getProjects();
           const countEl = document.getElementById('admin-project-count');
@@ -1814,6 +1845,7 @@
       }
     })();
   </script>
+  
 
 </body>
 </html>
