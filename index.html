@@ -54,18 +54,21 @@
 <body class="bg-[#F8F7F4] text-zinc-900 font-sans antialiased selection:bg-timber-500 selection:text-obsidian-950">
 
   <!-- 1. Sticky Top Header -->
-  <header class="sticky top-0 z-40 bg-obsidian-950/95 backdrop-blur-md border-b border-white/10 shadow-lg">
+ <header class="sticky top-0 z-40 bg-obsidian-950/95 backdrop-blur-md border-b border-white/10 shadow-lg">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 sm:h-20 gap-2 sm:gap-4">
         <!-- Left: Brand Logo Image + Wordmark -->
         <a href="#top" data-view="home" class="nav-home-trigger flex items-center gap-2.5 sm:gap-3.5 group focus:outline-none min-w-0 shrink">
           <div class="flex items-center gap-2 sm:gap-3 px-2 sm:px-3 py-1.5 rounded-xl bg-obsidian-900 border border-white/10 group-hover:border-timber-500/50 transition-colors min-w-0">
             <img
-              src="logo.PNG"
-              onerror="if(!this.dataset.t1){this.dataset.t1='1';this.src='logo.png.PNG';}else if(!this.dataset.t2){this.dataset.t2='1';this.src='logo.jpg';}else if(!this.dataset.t3){this.dataset.t3='1';this.src='logo.jpeg';}else{this.style.display='none';}"
+              src="/logo.png"
+              onerror="if(!this.dataset.t1){this.dataset.t1='1';this.src='/logo.png.PNG';}else if(!this.dataset.t2){this.dataset.t2='1';this.src='/logo.jpg';}else if(!this.dataset.t3){this.dataset.t3='1';this.src='/logo.jpeg';}else{this.style.display='none';document.getElementById('header-logo-fallback')?.classList.remove('hidden');}"
               alt="Matrix Carpentry Pty Ltd Logo"
               class="h-9 w-9 sm:h-11 sm:w-11 rounded-lg object-contain bg-obsidian-950 shrink-0"
             />
+            <span id="header-logo-fallback" class="hidden h-9 w-9 sm:h-11 sm:w-11 rounded-lg bg-obsidian-950 border border-timber-500/40 flex items-center justify-center text-timber-500 font-black text-base sm:text-lg shrink-0">
+              M
+            </span>
             <div class="leading-none pr-0.5 sm:pr-1 truncate">
               <span class="block text-sm sm:text-lg font-black tracking-wider text-white truncate">MATRIX</span>
               <span class="block text-[8px] sm:text-[10px] font-bold tracking-[0.22em] sm:tracking-[0.28em] text-timber-500 mt-0.5 sm:mt-1 truncate">CARPENTRY PTY LTD</span>
@@ -79,9 +82,6 @@
 
         <!-- Right: Clean Organized Action Group -->
         <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-          <!-- Main Gallery Link -->
-          
-
           <a href="mailto:info@matrixcarpentry.com" class="hidden lg:inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-white/15 bg-white/5 hover:border-timber-500 hover:text-timber-400 text-zinc-200 text-xs lg:text-sm font-semibold transition-colors whitespace-nowrap">
             <svg class="w-4 h-4 text-timber-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
