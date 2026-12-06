@@ -2,6 +2,24 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
+    // Server-side admin passcode check using the ADMIN_PASSCODE Worker secret
+    if (url.pathname === '/api/admin/login') {
+      if (request.method !== 'POST') {
+        return new Response('Method not allowed', { status: 405 });
+      }
+      if (!env.ADMIN_PASSCODE) {
+        return Response.json({ error: 'Missing ADMIN_PASSCODE secret' }, { status: 500 });
+      }
+
+      const body = await request.json().catch(() => ({}));
+      const provided = String(body.passcode || '').trim();
+      if (!provided || provided !== String(env.ADMIN_PASSCODE).trim()) {
+        return Response.json({ ok: false, error: 'Invalid passcode' }, { status: 401 });
+      }
+
+      return Response.json({ ok: true });
+    }
+
     // Serve uploaded gallery images from R2 without needing a public bucket URL
     if (url.pathname.startsWith('/api/media/')) {
       if (request.method !== 'GET' && request.method !== 'HEAD') {
