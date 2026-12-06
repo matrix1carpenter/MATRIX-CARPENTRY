@@ -620,7 +620,7 @@
 
 
 
-    <!-- 6. Request Free Quote Form & Direct Email Section -->
+   <!-- 6. Request Free Quote Form Section -->
     <section id="free-quote" class="py-16 sm:py-24 bg-obsidian-950 text-white scroll-mt-20">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
@@ -636,7 +636,7 @@
             </p>
 
             <div class="rounded-2xl bg-obsidian-900 border border-white/10 p-6 space-y-5">
-              <h3 class="text-base font-extrabold text-white border-b border-white/10 pb-3">Direct Email &amp; Coverage</h3>
+              <h3 class="text-base font-extrabold text-white border-b border-white/10 pb-3">Direct Contact &amp; Coverage</h3>
 
               <div>
                 <p class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Primary Quote &amp; Enquiry Email</p>
@@ -654,7 +654,7 @@
             </div>
           </div>
 
-        <!-- Right Column: Interactive Quote Form -->
+          <!-- Right Column: Interactive Quote Form -->
           <div class="lg:col-span-7">
             <div class="bg-white text-zinc-900 rounded-2xl p-6 sm:p-8 lg:p-10 shadow-2xl">
               <form id="quote-request-form" novalidate class="space-y-5">
@@ -677,7 +677,7 @@
                   </div>
                 </div>
 
-                <!-- Name, Contact Number & Email -->
+                <!-- Name & Contact Number -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
                     <label for="client-name" class="block text-sm font-bold text-zinc-800 mb-1.5">
@@ -698,7 +698,7 @@
                   </div>
                 </div>
 
-                <!-- Email & Suburb / Region -->
+                <!-- Email & Address -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
                     <label for="client-email" class="block text-sm font-bold text-zinc-800 mb-1.5">
@@ -761,17 +761,11 @@
                   <p class="field-error hidden text-xs text-red-600 font-semibold mt-1">Please enter your project details.</p>
                 </div>
 
-                <!-- Submit & Direct Mailto Fallback -->
+                <!-- Submit Button -->
                 <div class="space-y-3 pt-1">
                   <button type="submit" class="w-full py-4 px-6 rounded-xl bg-timber-500 hover:bg-timber-400 text-obsidian-950 font-extrabold text-base shadow-md transition-colors">
-                    Prepare Free Quote Request
+                    Send Request
                   </button>
-                  <p class="text-center text-xs text-zinc-500">
-                    Prefer sending directly from your email app?
-                    <a href="mailto:info@matrixcarpentry.com?subject=Free%20Quote%20Request%20-%20Matrix%20Carpentry%20Pty%20Ltd" class="font-bold text-timber-800 hover:underline">
-                      Email info@matrixcarpentry.com directly
-                    </a>
-                  </p>
                 </div>
               </form>
 
@@ -779,8 +773,8 @@
               <div id="quote-confirmation-panel" class="hidden mt-6 rounded-2xl bg-emerald-50 border border-emerald-200 p-5 sm:p-6 space-y-4">
                 <div class="flex items-start justify-between gap-4">
                   <div>
-                    <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">Quote Summary Ready &amp; Saved</p>
-                    <h3 class="text-lg font-extrabold text-zinc-900 mt-0.5">Send Your Request to Matrix Carpentry Pty Ltd</h3>
+                    <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">Sent to Admin Quotes</p>
+                    <h3 class="text-lg font-extrabold text-zinc-900 mt-0.5">Quote Request Received by Matrix Carpentry Pty Ltd</h3>
                   </div>
                   <button id="reset-quote-btn" type="button" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-white border border-emerald-300 text-emerald-900 hover:bg-emerald-100 transition-colors">
                     Reset
@@ -790,14 +784,11 @@
                 <div id="quote-summary-content" class="text-xs sm:text-sm text-zinc-700 bg-white rounded-xl border border-emerald-200 p-4 space-y-1.5"></div>
 
                 <p class="text-xs text-zinc-600">
-                  Click below to open your email pre-filled to <strong class="text-zinc-900">info@matrixcarpentry.com</strong>, or copy the quote summary to keep a record.
+                  Your request has been saved directly to <strong class="text-zinc-900">Admin → Quote Requests</strong>. You can also copy a summary below for your records.
                 </p>
 
                 <div class="flex flex-col sm:flex-row gap-3">
-                  <a id="quote-mailto-link" href="mailto:info@matrixcarpentry.com" class="flex-1 text-center py-3 px-4 rounded-xl bg-obsidian-950 hover:bg-obsidian-900 text-white font-bold text-sm transition-colors">
-                    Send via Email to info@matrixcarpentry.com
-                  </a>
-                  <button id="copy-quote-btn" type="button" class="flex-1 py-3 px-4 rounded-xl bg-timber-500 hover:bg-timber-400 text-obsidian-950 font-extrabold text-sm transition-colors">
+                  <button id="copy-quote-btn" type="button" class="w-full py-3 px-4 rounded-xl bg-timber-500 hover:bg-timber-400 text-obsidian-950 font-extrabold text-sm transition-colors">
                     Copy Quote Details
                   </button>
                 </div>
@@ -1459,15 +1450,10 @@
 
 
 
-
-
-
-    
-       // ==================== 5. QUOTE FORM + SAVE TO ADMIN ====================
+// ==================== 5. QUOTE FORM + SAVE TO ADMIN ====================
         const quoteForm = document.getElementById('quote-request-form');
         const confirmationPanel = document.getElementById('quote-confirmation-panel');
         const summaryContent = document.getElementById('quote-summary-content');
-        const mailtoLink = document.getElementById('quote-mailto-link');
         const copyQuoteBtn = document.getElementById('copy-quote-btn');
         const resetQuoteBtn = document.getElementById('reset-quote-btn');
         const serviceCheckboxError = document.getElementById('service-checkbox-error');
@@ -1533,35 +1519,33 @@
               description: descVal
             });
             saveQuotes(existingQuotes);
+            if (typeof renderAdminQuotes === 'function') {
+              renderAdminQuotes();
+            }
 
             if (summaryContent) {
               summaryContent.innerHTML = `
+                <p><strong class="text-zinc-900">Status:</strong> Sent to Admin Quotes</p>
                 <p><strong class="text-zinc-900">Client Type:</strong> ${clientTypeVal}</p>
                 <p><strong class="text-zinc-900">Name:</strong> ${nameVal}</p>
                 <p><strong class="text-zinc-900">Contact Number:</strong> ${phoneVal}</p>
                 <p><strong class="text-zinc-900">Email:</strong> ${emailVal}</p>
-                <p><strong class="text-zinc-900">Suburb / Region:</strong> ${addressVal}</p>
+                <p><strong class="text-zinc-900">Address:</strong> ${addressVal}</p>
                 <p><strong class="text-zinc-900">Services Needed:</strong> ${servicesText}</p>
                 <p><strong class="text-zinc-900">Project Details:</strong> ${descVal}</p>
               `;
             }
 
             latestSummaryText = [
-              'FREE QUOTE REQUEST — MATRIX CARPENTRY PTY LTD (www.matrixcarpentry.com)',
+              'QUOTE REQUEST — MATRIX CARPENTRY PTY LTD (www.matrixcarpentry.com)',
               `Client Type: ${clientTypeVal}`,
               `Name: ${nameVal}`,
               `Contact Number: ${phoneVal}`,
               `Email: ${emailVal}`,
-              `Suburb / Region: ${addressVal}`,
+              `Address: ${addressVal}`,
               `Services Needed: ${servicesText}`,
               `Project Details: ${descVal}`
             ].join('\n');
-
-            if (mailtoLink) {
-              const mailSubject = encodeURIComponent(`Free Quote Request (${servicesText}) - ${nameVal} [${addressVal}]`);
-              const mailBody = encodeURIComponent(latestSummaryText);
-              mailtoLink.href = `mailto:info@matrixcarpentry.com?subject=${mailSubject}&body=${mailBody}`;
-            }
 
             if (confirmationPanel) {
               confirmationPanel.classList.remove('hidden');
@@ -1592,6 +1576,10 @@
             if (confirmationPanel) confirmationPanel.classList.add('hidden');
           });
         }
+
+
+    
+      
         // ==================== 6. ADMIN PORTAL LOGIC ====================
         const adminLoginBox = document.getElementById('admin-login-box');
         const adminDashboard = document.getElementById('admin-dashboard');
