@@ -1691,6 +1691,10 @@
                     const val = (adminPassInput?.value || '').trim();
                     if (!val) return;
                 
+                    const submitBtn = adminLoginForm.querySelector('button[type="submit"]');
+                    if (submitBtn) submitBtn.disabled = true;
+                    if (adminLoginError) adminLoginError.classList.add('hidden');
+                
                     try {
                       const res = await fetch('/api/admin/login', {
                         method: 'POST',
@@ -1700,7 +1704,6 @@
                       const data = await res.json().catch(() => ({}));
                 
                       if (res.ok && data.ok) {
-                        if (adminLoginError) adminLoginError.classList.add('hidden');
                         if (adminPassInput) adminPassInput.value = '';
                         setAdminState(true);
                       } else {
@@ -1709,11 +1712,13 @@
                           adminLoginError.classList.remove('hidden');
                         }
                       }
-                    } catch (_) {
+                    } catch (err) {
                       if (adminLoginError) {
-                        adminLoginError.textContent = 'Unable to verify password right now. Try again.';
+                        adminLoginError.textContent = 'Could not reach login server. Try again.';
                         adminLoginError.classList.remove('hidden');
                       }
+                    } finally {
+                      if (submitBtn) submitBtn.disabled = false;
                     }
                   });
                 }
