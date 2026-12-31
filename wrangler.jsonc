@@ -5,6 +5,9 @@
   "assets": {
     "directory": "./"
   },
+  "observability": {
+    "enabled": true
+  },
   "d1_databases": [
     {
       "binding": "DB",
